@@ -204,7 +204,7 @@ msgstr "Тип"
 
 #: src/Disk.py:235
 msgid "File System"
-msgstr "Файловая Система"
+msgstr "Файловая система"
 
 #: src/Disk.py:255
 msgid "Mass Storage"
@@ -296,15 +296,15 @@ msgstr "Производитель"
 
 #: src/Libsysmon.py:2071 src/Libsysmon.py:2091
 msgid "Form Factor"
-msgstr "Форм Фактор"
+msgstr "Форм-фактор"
 
 #: src/Libsysmon.py:2072 src/Libsysmon.py:2092
 msgid "Locator"
-msgstr "Слот на плате"
+msgstr "Слот (плата)"
 
 #: src/Libsysmon.py:2073 src/Libsysmon.py:2093
 msgid "Bank Locator"
-msgstr "Метка слота в прошивке"
+msgstr "Слот (прошивка)"
 
 #: src/Libsysmon.py:2131 src/Processes.py:85 src/Processes.py:675
 #: src/ProcessesDetails.py:89 src/Services.py:318 src/ServicesDetails.py:60
@@ -1213,7 +1213,7 @@ msgstr "Подстатус"
 
 #: src/System.py:58 src/System.py:165
 msgid "Operating System (OS)"
-msgstr "Операционная Система (ОС)"
+msgstr "Операционная система (ОС)"
 
 #: src/System.py:62 src/System.py:118
 msgid "Computer"
