@@ -1,28 +1,32 @@
-# SOME DESCRIPTIVE TITLE.
+# Russian translation of system-monitoring-center.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# akorny, 2022.
+# badcast, 2023.
+# Dmitriy Q (krotesk) <atsip-help@yandex.ru>, 2026.
+# algri14 <aliger14@mail.ru>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: system-monitoring-center\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-13 16:23+0300\n"
-"PO-Revision-Date: 2026-11-13 16:36+0300\n"
-"Last-Translator: Dmitriy Q <atsip-help@yandex.ru>\n"
-"Language-Team: TranslAster\n"
+"PO-Revision-Date: 2026-12-11 19:07+0300\n"
+"Last-Translator: algri14 <aliger14@mail.ru>\n"
+"Language-Team: \n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.5\n"
 
 #: data/io.github.hakandundar34coding.system-monitoring-center.desktop.in:2
 #: src/MainWindow.py:97 src/MainWindow.py:570
 msgid "System Monitoring Center"
-msgstr "Центр мониторинга системы"
+msgstr "System Monitoring Center"
 
 #: data/io.github.hakandundar34coding.system-monitoring-center.desktop.in:3
 #: src/SettingsWindow.py:32
@@ -36,11 +40,11 @@ msgstr "Многофункциональный системный монитор
 
 #: data/io.github.hakandundar34coding.system-monitoring-center.desktop.in:5
 msgid ""
-"System Monitor;Task "
-"Manager;Performance;CPU;RAM;Swap;Memory;Disk;Network;GPU;Processes;Users;Services;"
+"System Monitor;Task Manager;Performance;CPU;RAM;Swap;Memory;Disk;Network;GPU;"
+"Processes;Users;Services;"
 msgstr ""
-"Системный Монитор;Менеджер "
-"Задач;Производительность;CPU;ЦП;RAM;ОЗУ;Подкачка;Память;Диск;Сеть;ГПУ;Процессы;Пользователи;Сервисы;"
+"Системный Монитор;Менеджер Задач;Мониторинг;CPU;GPU;RAM;Swap;Память;Диск;"
+"Сеть;Процессы;Пользователи;Сервисы;"
 
 #: src/Common.py:268
 msgid "Show..."
@@ -62,7 +66,7 @@ msgstr "Поиск..."
 #: src/SettingsWindow.py:1603 src/Summary.py:956 src/System.py:77
 #: src/Users.py:194 src/UsersDetails.py:150
 msgid "CPU"
-msgstr "ЦП"
+msgstr "CPU"
 
 #: src/Cpu.py:57 src/Disk.py:60 src/Disk.py:285 src/Gpu.py:61 src/Gpu.py:212
 #: src/Network.py:60
@@ -76,7 +80,7 @@ msgstr "Название устройства в ядре ОС"
 #: src/Cpu.py:76 src/Cpu.py:184 src/ProcessesDetails.py:249
 #: src/SettingsWindow.py:666
 msgid "CPU Usage (Average)"
-msgstr "Использование ЦП (среднее)"
+msgstr "Использование CPU (среднее)"
 
 #: src/Cpu.py:106
 msgid "Average Usage"
@@ -84,7 +88,7 @@ msgstr "Средняя нагрузка"
 
 #: src/Cpu.py:106
 msgid "Average CPU usage of all cores"
-msgstr "Среднее нагрузка на ЦП среди всех ядер"
+msgstr "Средняя загрузка всех ядер процессора"
 
 #: src/Cpu.py:106 src/Gpu.py:138 src/Gpu.py:282
 msgid "Frequency"
@@ -100,27 +104,27 @@ msgstr "Время работы"
 
 #: src/Cpu.py:121 src/Gpu.py:148 src/Gpu.py:292
 msgid "Min-Max Frequency"
-msgstr "Мин.-Макс. частота"
+msgstr "Частота min/max"
 
 #: src/Cpu.py:128
 msgid "Cache (L1d-L1i)"
-msgstr "L1d-L1i кэш"
+msgstr "Кэш L1d - L1i"
 
 #: src/Cpu.py:135
 msgid "Cache (L2-L3)"
-msgstr "L2-L3 кэш"
+msgstr "Кэш L2 - L3"
 
 #: src/Cpu.py:142
 msgid "CPU Sockets"
-msgstr "Сокеты ЦП"
+msgstr "Сокеты CPU"
 
 #: src/Cpu.py:149
 msgid "Cores (Physical-Logical)"
-msgstr "Ядра (Физ.-Лог.)"
+msgstr "Ядра (физ/лог)"
 
 #: src/Cpu.py:151
 msgid "Number of online physical and logical CPU cores"
-msgstr "Количество включенных физических и логических ядер ЦП"
+msgstr "Количество активных ядер CPU (физических и логических)"
 
 #: src/Cpu.py:157 src/System.py:150
 msgid "Architecture"
@@ -128,7 +132,7 @@ msgstr "Архитектура"
 
 #: src/Cpu.py:186 src/SettingsWindow.py:670
 msgid "CPU Usage (Per Core)"
-msgstr "Использования ЦП (для каждого ядра)"
+msgstr "Использование CPU (по ядрам)"
 
 #: src/Disk.py:56 src/Disk.py:191 src/Disk.py:195 src/Disk.py:341
 #: src/Libsysmon.py:2190 src/MainWindow.py:194 src/MainWindow.py:304
@@ -142,19 +146,19 @@ msgstr "Диск"
 #: src/ProcessesDetails.py:467 src/SettingsWindow.py:841
 #: src/SettingsWindow.py:1276 src/Summary.py:1205
 msgid "Read Speed"
-msgstr "Скорость Чтения"
+msgstr "Скорость чтения"
 
 #: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:196 src/Processes.py:687
 #: src/ProcessesDetails.py:169 src/ProcessesDetails.py:451
 #: src/ProcessesDetails.py:477 src/SettingsWindow.py:846
 #: src/SettingsWindow.py:1281 src/Summary.py:1233
 msgid "Write Speed"
-msgstr "Скорость Записи"
+msgstr "Скорость записи"
 
 #: src/Disk.py:114 src/Processes.py:684 src/ProcessesDetails.py:487
 #: src/SettingsWindow.py:1266
 msgid "Read Data"
-msgstr "Прочитано Данных"
+msgstr "Прочитано данных"
 
 #: src/Disk.py:114 src/Network.py:114
 msgid "Measured value since last system start"
@@ -163,11 +167,11 @@ msgstr "Значение с последнего запуска системы"
 #: src/Disk.py:114 src/Processes.py:685 src/ProcessesDetails.py:497
 #: src/SettingsWindow.py:1271
 msgid "Written Data"
-msgstr "Записано Данных"
+msgstr "Записано данных"
 
 #: src/Disk.py:124 src/Disk.py:215
 msgid "System Disk"
-msgstr "Системный Диск"
+msgstr "Системный диск"
 
 #: src/Disk.py:131 src/Disk.py:154 src/Disk.py:275 src/Libsysmon.py:2134
 #: src/Memory.py:111 src/Memory.py:154 src/Memory.py:164
@@ -187,11 +191,11 @@ msgstr "Ёмкость"
 #: src/Disk.py:168 src/Gpu.py:183 src/Memory.py:194 src/Processes.py:131
 #: src/Services.py:107 src/Users.py:92
 msgid "Details"
-msgstr "Параметры"
+msgstr "Свойства"
 
 #: src/Disk.py:205
 msgid "Parent Name"
-msgstr "Имя Родителя"
+msgstr "Расположен"
 
 #: src/Disk.py:225 src/Libsysmon.py:2068 src/Libsysmon.py:2088
 #: src/Libsysmon.py:2132 src/ServicesDetails.py:180
@@ -200,32 +204,32 @@ msgstr "Тип"
 
 #: src/Disk.py:235
 msgid "File System"
-msgstr "Файловая Система"
+msgstr "Файловая система"
 
 #: src/Disk.py:255
 msgid "Mass Storage"
-msgstr "Общее Хранилище"
+msgstr "Полная"
 
 #: src/Disk.py:295
 msgid "Label (File System)"
-msgstr "Метка (файловая система)"
+msgstr "Метка (раздела)"
 
 #: src/Disk.py:305
 msgid "Mount Point"
-msgstr "Точка Монтирования"
+msgstr "Точка монтирования"
 
 #: src/Gpu.py:57 src/Gpu.py:208 src/Gpu.py:222 src/Gpu.py:382
 #: src/MainWindow.py:312 src/Summary.py:486 src/System.py:91 src/System.py:98
 msgid "GPU"
-msgstr "ГПУ"
+msgstr "GPU"
 
 #: src/Gpu.py:80 src/Gpu.py:133 src/Gpu.py:262 src/SettingsWindow.py:615
 msgid "GPU Usage"
-msgstr "Использования ГПУ"
+msgstr "Использование GPU"
 
 #: src/Gpu.py:103 src/Gpu.py:272
 msgid "GPU Memory"
-msgstr "Память ГПУ"
+msgstr "Память GPU"
 
 #: src/Gpu.py:133
 msgid "Video Memory"
@@ -233,19 +237,19 @@ msgstr "Видеопамять"
 
 #: src/Gpu.py:138 src/Gpu.py:312
 msgid "Temperature"
-msgstr "Темература"
+msgstr "Температура"
 
 #: src/Gpu.py:155 src/Gpu.py:302
 msgid "Memory Frequency"
-msgstr "Частота Памяти"
+msgstr "Частота памяти"
 
 #: src/Gpu.py:162 src/Gpu.py:322
 msgid "Power Usage"
-msgstr "Мощность"
+msgstr "Энергопотребление"
 
 #: src/Gpu.py:169 src/Gpu.py:332
 msgid "Boot VGA"
-msgstr "Загрузочный VGA"
+msgstr "VGA при загрузке"
 
 #: src/Gpu.py:176 src/Gpu.py:342
 msgid "Driver"
@@ -253,11 +257,11 @@ msgstr "Драйвер"
 
 #: src/Gpu.py:232
 msgid "PCIe Address"
-msgstr "Адрес PCIe"
+msgstr "PCIe-адрес"
 
 #: src/Gpu.py:242
 msgid "GPU Interface"
-msgstr "Интетфейс ГПУ"
+msgstr "Интерфейс GPU"
 
 #: src/Gpu.py:252
 msgid "Connection Speed"
@@ -265,7 +269,7 @@ msgstr "Скорость соединения"
 
 #: src/Gpu.py:352
 msgid "Connections"
-msgstr "Подключения"
+msgstr "Подключение"
 
 #: src/Libsysmon.py:1825 src/Libsysmon.py:2226 src/Libsysmon.py:2227
 #: src/Libsysmon.py:2253 src/Libsysmon.py:2255 src/Libsysmon.py:2527
@@ -276,11 +280,11 @@ msgstr "Неизвестный"
 
 #: src/Libsysmon.py:2026
 msgid "Maximum Capacity"
-msgstr "Максимальная ёмкость"
+msgstr "Макс. ёмкость"
 
 #: src/Libsysmon.py:2027
 msgid "Number Of Devices"
-msgstr "Количество Устройств"
+msgstr "Кол-во слотов"
 
 #: src/Libsysmon.py:2069 src/Libsysmon.py:2089
 msgid "Speed"
@@ -292,22 +296,22 @@ msgstr "Производитель"
 
 #: src/Libsysmon.py:2071 src/Libsysmon.py:2091
 msgid "Form Factor"
-msgstr "Форм Фактор"
+msgstr "Форм-фактор"
 
 #: src/Libsysmon.py:2072 src/Libsysmon.py:2092
 msgid "Locator"
-msgstr "Разъем"
+msgstr "Слот (плата)"
 
 #: src/Libsysmon.py:2073 src/Libsysmon.py:2093
 msgid "Bank Locator"
-msgstr "Место разъема"
+msgstr "Слот (прошивка)"
 
 #: src/Libsysmon.py:2131 src/Processes.py:85 src/Processes.py:675
 #: src/ProcessesDetails.py:89 src/Services.py:318 src/ServicesDetails.py:60
 #: src/SettingsWindow.py:1219 src/SettingsWindow.py:1718 src/System.py:143
 #: src/System.py:169
 msgid "Name"
-msgstr "Название"
+msgstr "Имя"
 
 #: src/Libsysmon.py:2135 src/Processes.py:688 src/ProcessesDetails.py:129
 #: src/SettingsWindow.py:1286
@@ -321,7 +325,7 @@ msgstr "Раздел"
 #: src/Libsysmon.py:2271 src/Memory.py:149 src/Performance.py:207
 #: src/Summary.py:1034
 msgid "Swap"
-msgstr "Подкачка"
+msgstr "Swap"
 
 #: src/Libsysmon.py:2362 src/Libsysmon.py:2363 src/Libsysmon.py:2364
 #: src/Libsysmon.py:2365 src/Libsysmon.py:2367
@@ -360,8 +364,8 @@ msgid ""
 "Warning! The application has been run with root privileges, you may harm "
 "your system."
 msgstr ""
-"Внимание! Приложение было запущенно с правами администратора, это может "
-"навредить системе."
+"ВНИМАНИЕ! Приложение запущено с правами суперпользователя (root), это может "
+"повредить систему."
 
 #: src/MainWindow.py:133
 msgid "Refresh"
@@ -379,7 +383,7 @@ msgstr "О программе"
 #: src/Memory.py:305 src/Performance.py:203 src/Performance.py:207
 #: src/SettingsWindow.py:761 src/Summary.py:981 src/System.py:374
 msgid "RAM"
-msgstr "ОЗУ"
+msgstr "RAM"
 
 #: src/MainWindow.py:199 src/MainWindow.py:308 src/Network.py:56
 #: src/SettingsWindow.py:76
@@ -398,7 +402,7 @@ msgstr "Скорость отправки"
 
 #: src/MainWindow.py:226
 msgid "Performance"
-msgstr "Производительность"
+msgstr "Мониторинг"
 
 #: src/MainWindow.py:230 src/Processes.py:62 src/Processes.py:280
 #: src/Processes.py:951 src/SettingsWindow.py:84 src/SettingsWindow.py:1578
@@ -414,7 +418,7 @@ msgstr "Пользователи"
 #: src/MainWindow.py:239 src/Services.py:62 src/Services.py:458
 #: src/SettingsWindow.py:92
 msgid "Services"
-msgstr "Сервисы"
+msgstr "Службы"
 
 #: src/MainWindow.py:243 src/SettingsWindow.py:20 src/SettingsWindow.py:27
 #: src/System.py:54 src/System.py:219
@@ -441,7 +445,7 @@ msgstr "Датчики"
 
 #: src/MainWindow.py:559
 msgid "Translated by"
-msgstr "Переведено"
+msgstr "Перевод"
 
 #: src/MainWindow.py:582
 msgid "Web Page"
@@ -452,21 +456,21 @@ msgid ""
 "This program comes with absolutely no warranty.\n"
 "See the GNU General Public License, version 3 or later for details."
 msgstr ""
-"Эта программа предоставляется без каких-либо гарантий.\n"
-"См. лицензию GNU GPL v3 или более поздней для получения подробной информации."
+"Эта программа предоставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ.\n"
+"Подробнее в GNU General Public License, версии 3 или новее."
 
 #: src/MainWindow.py:964
 msgid "CPU core selection affects only frequency and cache memory information."
-msgstr "Выбор ядра ЦП влияет только на информацию о частоте и кэше."
+msgstr "Выбор ядра CPU влияет на данные только частоты и кэш‑памяти."
 
 #: src/MainWindow.py:968 src/Memory.py:256 src/Memory.py:342
 #: src/ProcessesDetails.py:421 src/System.py:374
 msgid "Swap Memory"
-msgstr "Подкачка"
+msgstr "Swap"
 
 #: src/Memory.py:77 src/ProcessesDetails.py:355
 msgid "RAM Usage"
-msgstr "Используемый ОЗУ"
+msgstr "Использование RAM"
 
 #: src/Memory.py:111
 msgid "Available"
@@ -474,7 +478,7 @@ msgstr "Доступно"
 
 #: src/Memory.py:135 src/Memory.py:187
 msgid "Cached"
-msgstr "Кэширован"
+msgstr "Кэшировано"
 
 #: src/Memory.py:142
 msgid "Hardware"
@@ -482,7 +486,7 @@ msgstr "Аппаратное обеспечение"
 
 #: src/Memory.py:232 src/Memory.py:303
 msgid "Physical RAM"
-msgstr "Физический ОЗУ"
+msgstr "Физическая RAM"
 
 #: src/Memory.py:297 src/ProcessesDetails.py:64
 msgid "File"
@@ -490,11 +494,11 @@ msgstr "Файл"
 
 #: src/Network.py:114
 msgid "Downloaded Data"
-msgstr "Загруженные данные"
+msgstr "Загружено"
 
 #: src/Network.py:114
 msgid "Uploaded Data"
-msgstr "Отправленные данные"
+msgstr "Отправлено"
 
 #: src/Network.py:124
 msgid "Connection Type"
@@ -506,19 +510,19 @@ msgstr "Подключение SSID"
 
 #: src/Network.py:138
 msgid "Link Quality"
-msgstr "Качество связи"
+msgstr "Качество соединения"
 
 #: src/Network.py:145
 msgid "IPv4 Address"
-msgstr "Адрес IPv4"
+msgstr "IPv4-адрес"
 
 #: src/Network.py:152
 msgid "IPv6 Address"
-msgstr "Адрес IPv6"
+msgstr "IPv6-адрес"
 
 #: src/Network.py:159
 msgid "MAC Address"
-msgstr "MAC адрес"
+msgstr "MAC-адрес"
 
 #: src/Performance.py:977
 msgid "Max"
@@ -544,7 +548,7 @@ msgstr "Приостановить процесс"
 
 #: src/Processes.py:123
 msgid "Continue Process"
-msgstr "Продолжить процесс"
+msgstr "Возобновить процесс"
 
 #: src/Processes.py:124
 msgid "End Process"
@@ -552,7 +556,7 @@ msgstr "Остановить процесс"
 
 #: src/Processes.py:125
 msgid "End Process Immediately"
-msgstr "Остановить процессы принудительно"
+msgstr "Остановить принудительно"
 
 #: src/Processes.py:127 src/Processes.py:191 src/Processes.py:224
 #: src/Processes.py:568 src/Processes.py:625
@@ -561,7 +565,7 @@ msgstr "Изменить приоритет"
 
 #: src/Processes.py:129 src/Processes.py:276 src/Processes.py:320
 msgid "Set CPU Affinity"
-msgstr "Установить привязку процессора"
+msgstr "Установить привязку к CPU"
 
 #: src/Processes.py:136
 msgid "Expand All"
@@ -573,15 +577,15 @@ msgstr "Свернуть все"
 
 #: src/Processes.py:196
 msgid "Change priority of these processes"
-msgstr "Изменить приоритет этих процессов"
+msgstr "Изменить приоритет процесса"
 
 #: src/Processes.py:199
 msgid "Smaller value means higher process priority"
-msgstr "Чем меньше значение, тем выше приоритет процесс"
+msgstr "Чем меньше значение, тем выше приоритет процесса"
 
 #: src/Processes.py:221 src/Processes.py:317 src/Processes.py:620
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: src/Processes.py:235
 msgid "Very High"
@@ -589,7 +593,7 @@ msgstr "Очень высокий"
 
 #: src/Processes.py:237 src/Sensors.py:89
 msgid "High"
-msgstr "Высокое"
+msgstr "Высокий уровень"
 
 #: src/Processes.py:239
 msgid "Normal"
@@ -605,7 +609,7 @@ msgstr "Очень низкий"
 
 #: src/Processes.py:296
 msgid "Select All"
-msgstr "Выбрать всё"
+msgstr "Выбрать все"
 
 #: src/Processes.py:299
 msgid "Select None"
@@ -613,19 +617,19 @@ msgstr "Сбросить выбор"
 
 #: src/Processes.py:385
 msgid "Do you want to end these processes?"
-msgstr "Хотите завершить выполнение этих процессов?"
+msgstr "Завершить выполнение этих процессов?"
 
 #: src/Processes.py:391
 msgid "Do you want to end these processes immediately?"
-msgstr "Хотите немедленно завершить выполнение этих процессов?"
+msgstr "Завершить принудительно выполнение этих процессов?"
 
 #: src/Processes.py:586
 msgid ""
 "Change priority of these process:\n"
 "(Smaller value means higher process priority)"
 msgstr ""
-"Измените приоритет этих процессов:\n"
-"(Меньшее значение означает более высокий приоритет процесса)"
+"Изменить приоритет процесса:\n"
+"(меньшее значение означает более высокий приоритет)"
 
 #: src/Processes.py:677 src/ProcessesDetails.py:119 src/SettingsWindow.py:1231
 #: src/SettingsWindow.py:1552 src/Users.py:184 src/UsersDetails.py:50
@@ -650,7 +654,7 @@ msgstr "Память (VMS)"
 
 #: src/Processes.py:683 src/ProcessesDetails.py:401 src/SettingsWindow.py:1261
 msgid "Memory (Shared)"
-msgstr "Память (разделённая)"
+msgstr "Память (разделяемая)"
 
 #: src/Processes.py:689 src/ProcessesDetails.py:275 src/SettingsWindow.py:1291
 msgid "Threads"
@@ -682,7 +686,7 @@ msgstr "Путь"
 
 #: src/Processes.py:696 src/SettingsWindow.py:1321
 msgid "CPU Time"
-msgstr "Время ЦП"
+msgstr "Время CPU"
 
 #: src/Processes.py:697 src/Processes.py:698 src/Processes.py:699
 #: src/SettingsWindow.py:1326 src/SettingsWindow.py:1331
@@ -700,15 +704,15 @@ msgstr "Спящий"
 
 #: src/Processes.py:707
 msgid "Waiting"
-msgstr "Ожидающий"
+msgstr "Ожидает"
 
 #: src/Processes.py:707
 msgid "Idle"
-msgstr "Бездействующий"
+msgstr "Бездействует"
 
 #: src/Processes.py:707
 msgid "Zombie"
-msgstr "Зомби"
+msgstr "Zombie"
 
 #: src/Processes.py:707
 msgid "Stopped"
@@ -716,7 +720,7 @@ msgstr "Остановлен"
 
 #: src/Processes.py:707 src/Services.py:339
 msgid "Dead"
-msgstr "Умер"
+msgstr "Dead"
 
 #: src/ProcessesDetails.py:37 src/ProcessesDetails.py:740
 msgid "Process Details"
@@ -728,11 +732,11 @@ msgstr "Потоки (TID)"
 
 #: src/ProcessesDetails.py:295
 msgid "Used CPU Core(s)"
-msgstr "Использованное(ые) ядро(а) ЦП"
+msgstr "Использовано ядер CPU"
 
 #: src/ProcessesDetails.py:305
 msgid "CPU Times"
-msgstr "Продолжительность ЦП"
+msgstr "Составляющие CPU"
 
 #: src/ProcessesDetails.py:315
 msgid "Context Switches"
@@ -740,7 +744,7 @@ msgstr "Переключения контекста"
 
 #: src/ProcessesDetails.py:325
 msgid "CPU Affinity"
-msgstr "Привязанный к процессору"
+msgstr "Привязка к CPU"
 
 #: src/ProcessesDetails.py:411
 msgid "Memory (USS)"
@@ -748,15 +752,15 @@ msgstr "Память (USS)"
 
 #: src/ProcessesDetails.py:507
 msgid "Read Count"
-msgstr "Количество Прочитанных"
+msgstr "Число чтений"
 
 #: src/ProcessesDetails.py:517
 msgid "Write Count"
-msgstr "Количество Записанных"
+msgstr "Число записей"
 
 #: src/ProcessesDetails.py:551
 msgid "Current Working Directory"
-msgstr "Текущая рабочая директория"
+msgstr "Текущий рабочий каталог"
 
 #: src/ProcessesDetails.py:571
 msgid "Opened Files"
@@ -764,7 +768,7 @@ msgstr "Открытые файлы"
 
 #: src/ProcessesDetails.py:850
 msgid "This process is not running anymore."
-msgstr "Этот процесс больше не запущен."
+msgstr "Этот процесс больше не выполняется."
 
 #: src/Sensors.py:86
 msgid "Device"
@@ -772,7 +776,7 @@ msgstr "Устройство"
 
 #: src/Sensors.py:87
 msgid "Sensor Name"
-msgstr "Название датчика"
+msgstr "Датчик"
 
 #: src/Sensors.py:88
 msgid "Current Value"
@@ -780,26 +784,28 @@ msgstr "Текущее значение"
 
 #: src/Sensors.py:90
 msgid "Critical"
-msgstr "Критическое"
+msgstr "Критический"
 
 #: src/Services.py:47 src/Services.py:469
 msgid ""
 "Note: This tab is not reloaded automatically. Manually reload for changes."
 msgstr ""
-"Примечание: Эта вкладка не обновляется автоматически. Перегрузите вручную, "
-"чтобы увидеть изменения."
+"Важно! Эта вкладка не обновляется автоматически. Обновите вручную, чтобы "
+"увидеть изменения.\n"
+"Термины, теряющие при переводе точность или длинные для интерфейса, "
+"оставлены в оригинале."
 
 #: src/Services.py:96 src/Services.py:202
 msgid "Start"
-msgstr "Запуск"
+msgstr "Запустить"
 
 #: src/Services.py:97 src/Services.py:214
 msgid "Stop"
-msgstr "Оставновка"
+msgstr "Остановить"
 
 #: src/Services.py:98 src/Services.py:226
 msgid "Restart"
-msgstr "Перезапуск"
+msgstr "Перезапустить"
 
 #: src/Services.py:99 src/Services.py:238
 msgid "Reload"
@@ -823,7 +829,7 @@ msgstr "Снять маску"
 
 #: src/Services.py:105 src/Services.py:193
 msgid "Help"
-msgstr "Помощь"
+msgstr "Справка"
 
 #: src/Services.py:170
 msgid "Information"
@@ -839,7 +845,7 @@ msgstr "Это действие не влияет на службу после �
 
 #: src/Services.py:218
 msgid "Stops a service."
-msgstr "Останаливает службу."
+msgstr "Останавливает службу."
 
 #: src/Services.py:230
 msgid "Restarts a service."
@@ -855,7 +861,7 @@ msgstr "Это действие доступно не для всех служб
 
 #: src/Services.py:242 src/Services.py:266
 msgid "This action does not affect running process of a service."
-msgstr "Это действие не влияет на запущенный процесс службы."
+msgstr "Не влияет на запущенный процесс службы."
 
 #: src/Services.py:254
 msgid "Enables a service."
@@ -863,7 +869,7 @@ msgstr "Включает службу."
 
 #: src/Services.py:254 src/Services.py:266
 msgid "This action affects a service after system reboot."
-msgstr "Это действие влияет на работу службы после перезагрузки системы."
+msgstr "Это действие вступит в силу после перезагрузки системы."
 
 #: src/Services.py:266
 msgid "Disables a service."
@@ -876,8 +882,8 @@ msgstr "Полностью отключает службу."
 #: src/Services.py:278
 msgid "A masked service can not be started, restarted, reloaded or enabled."
 msgstr ""
-"Замаскированная служба не может быть запущена, перезапущена, перезагружена "
-"или включена."
+"Замаскированную службу нельзя запустить, перезапустить, перезагрузить или "
+"включить."
 
 #: src/Services.py:290
 msgid "Unmasks a service."
@@ -888,8 +894,8 @@ msgid ""
 "A service can be started, restarted, reloaded (if it is available) or "
 "enabled after unmasking."
 msgstr ""
-"Служба может быть запущена, перезапущена, перезагружена (если оно доступно) "
-"или быть включенной после снятие масскировки."
+"Службу можно запустить, перезапустить, перезагрузить (если поддерживается) "
+"или включить после снятия маски."
 
 #: src/Services.py:319
 msgid "State"
@@ -917,59 +923,59 @@ msgstr "Описание"
 
 #: src/Services.py:339
 msgid "Enabled"
-msgstr "Включен"
+msgstr "Включена"
 
 #: src/Services.py:339
 msgid "Disabled"
-msgstr "Выключен"
+msgstr "Выключена"
 
 #: src/Services.py:339
 msgid "Masked"
-msgstr "Замаксирован"
+msgstr "Masked"
 
 #: src/Services.py:339
 msgid "Unmasked"
-msgstr "Незамаскирован"
+msgstr "Unmasked"
 
 #: src/Services.py:339
 msgid "Static"
-msgstr "Статический"
+msgstr "Static"
 
 #: src/Services.py:339
 msgid "Generated"
-msgstr "Сгенерированный"
+msgstr "Generated"
 
 #: src/Services.py:339
 msgid "Enabled-runtime"
-msgstr "Включен во время работы"
+msgstr "Enabled-runtime"
 
 #: src/Services.py:339
 msgid "Indirect"
-msgstr "Непрямой"
+msgstr "Indirect"
 
 #: src/Services.py:339
 msgid "Active"
-msgstr "Активный"
+msgstr "Активна"
 
 #: src/Services.py:339
 msgid "Inactive"
-msgstr "Неактивный"
+msgstr "Неактивна"
 
 #: src/Services.py:339
 msgid "Loaded"
-msgstr "Загружен"
+msgstr "Загружена"
 
 #: src/Services.py:339
 msgid "Exited"
-msgstr "Вышел"
+msgstr "Exited"
 
 #: src/Services.py:339
 msgid "Not-found"
-msgstr "Не найдено"
+msgstr "Not-found"
 
 #: src/Services.py:376
 msgid "Loading"
-msgstr "Загружен"
+msgstr "Данные загружаются"
 
 #: src/ServicesDetails.py:33
 msgid "Service Details"
@@ -981,7 +987,7 @@ msgstr "Зависимости"
 
 #: src/ServicesDetails.py:80
 msgid "Unit File State"
-msgstr "Положение файла"
+msgstr "Состояние"
 
 #: src/ServicesDetails.py:80
 msgid "Preset"
@@ -997,11 +1003,11 @@ msgstr "Запустивший"
 
 #: src/ServicesDetails.py:160
 msgid "Main Process Start Time"
-msgstr "Время запуска основного процесса"
+msgstr "Запуск основного процесса"
 
 #: src/ServicesDetails.py:170
 msgid "Main Process End Time"
-msgstr "Время остановки основного процесса"
+msgstr "Остановка основного процесса"
 
 #: src/ServicesDetails.py:206
 msgid "Requires"
@@ -1009,7 +1015,7 @@ msgstr "Требует"
 
 #: src/ServicesDetails.py:216
 msgid "Conflicts"
-msgstr "Конфликты"
+msgstr "Конфликтует"
 
 #: src/ServicesDetails.py:226
 msgid "After"
@@ -1021,11 +1027,11 @@ msgstr "До"
 
 #: src/SettingsWindow.py:27
 msgid "Light"
-msgstr "Светлый"
+msgstr "Светлая"
 
 #: src/SettingsWindow.py:27
 msgid "Dark"
-msgstr "Темный"
+msgstr "Тёмная"
 
 #: src/SettingsWindow.py:32
 msgid "Task Manager"
@@ -1041,7 +1047,7 @@ msgstr "Язык (требуется перезапуск)"
 
 #: src/SettingsWindow.py:153
 msgid "Light/Dark theme"
-msgstr "Светлая/темная тема"
+msgstr "Светлая/тёмная тема"
 
 #: src/SettingsWindow.py:162
 msgid "Font Scale"
@@ -1053,11 +1059,11 @@ msgstr "Интервал обновлений (секунды)"
 
 #: src/SettingsWindow.py:182
 msgid "Graph data history"
-msgstr "История данных графиков"
+msgstr "История графиков"
 
 #: src/SettingsWindow.py:196
 msgid "Remember last opened tabs"
-msgstr "Запоминать последние открытые вкладки"
+msgstr "Запоминать последнюю открытую вкладку"
 
 #: src/SettingsWindow.py:201
 msgid "Remember last selected devices"
@@ -1065,7 +1071,7 @@ msgstr "Запоминать последние выбранные устрой�
 
 #: src/SettingsWindow.py:206
 msgid "Remember window size"
-msgstr "Запоминать размер окон"
+msgstr "Запоминать размер окна"
 
 #: src/SettingsWindow.py:214 src/SettingsWindow.py:627
 #: src/SettingsWindow.py:708 src/SettingsWindow.py:794
@@ -1087,11 +1093,11 @@ msgstr "Отображение"
 
 #: src/SettingsWindow.py:619 src/SettingsWindow.py:683
 msgid "This increases CPU usage."
-msgstr "Это увеличивает загрузку процессора."
+msgstr "Увеличивает нагрузку на процессор."
 
 #: src/SettingsWindow.py:679
 msgid "Show processes using max CPU"
-msgstr "Показывать процессы использующие макс. ЦПУ"
+msgstr "Показывать процессы с максимальной загрузкой CPU"
 
 #: src/SettingsWindow.py:683
 msgid "for all tabs"
@@ -1103,22 +1109,22 @@ msgstr "Кэш"
 
 #: src/SettingsWindow.py:696
 msgid "CPU Socket"
-msgstr "Сокет ЦП"
+msgstr "Сокет CPU"
 
 #: src/SettingsWindow.py:700
 msgid "Selected CPU Core"
-msgstr "Выбранные ядра ЦП"
+msgstr "Выбранные ядра CPU"
 
 #: src/SettingsWindow.py:773 src/SettingsWindow.py:863
 #: src/SettingsWindow.py:991 src/SettingsWindow.py:1074
 msgid "Data Unit"
-msgstr "Единица измерения данных"
+msgstr "Единицы измерения данных"
 
 #: src/SettingsWindow.py:777 src/SettingsWindow.py:867
 #: src/SettingsWindow.py:995 src/SettingsWindow.py:1183
 #: src/SettingsWindow.py:1200
 msgid "Show data as powers of"
-msgstr "Показывать данные как степень из"
+msgstr "Показывать как степень из"
 
 #: src/SettingsWindow.py:782 src/SettingsWindow.py:872
 #: src/SettingsWindow.py:1000 src/SettingsWindow.py:1188
@@ -1143,11 +1149,11 @@ msgstr "Все устройства"
 #: src/SettingsWindow.py:881 src/SettingsWindow.py:1009
 #: src/SettingsWindow.py:1214
 msgid "Show speed units as multiples of bits"
-msgstr "Показывать единицу измерения скорости данных как кратную битам"
+msgstr "Отображать скорость в битах"
 
 #: src/SettingsWindow.py:894
 msgid "Hide loop, ramdisk, zram disks"
-msgstr "Спрятать loop, ramdisk, zram диски"
+msgstr "Скрыть loop, ramdisk, zram диски"
 
 #: src/SettingsWindow.py:1079
 msgid "°C"
@@ -1179,7 +1185,7 @@ msgstr "Показывать процессы в виде дерева"
 
 #: src/SettingsWindow.py:1175
 msgid "Divide CPU usage by core count"
-msgstr "Разделите использование процессора на количество ядер"
+msgstr "Разделить использование процессора на количество ядер"
 
 #: src/SettingsWindow.py:1558 src/Users.py:185 src/UsersDetails.py:60
 msgid "Full Name"
@@ -1187,11 +1193,11 @@ msgstr "Полное имя"
 
 #: src/SettingsWindow.py:1563 src/Users.py:186 src/UsersDetails.py:70
 msgid "Logged In"
-msgstr "Вход выполнен"
+msgstr "Авторизация"
 
 #: src/SettingsWindow.py:1583 src/Users.py:190 src/UsersDetails.py:110
 msgid "Home Directory"
-msgstr "Домашняя директория"
+msgstr "Домашний каталог"
 
 #: src/SettingsWindow.py:1588 src/Users.py:191 src/UsersDetails.py:120
 msgid "Group"
@@ -1207,7 +1213,7 @@ msgstr "Подстатус"
 
 #: src/System.py:58 src/System.py:165
 msgid "Operating System (OS)"
-msgstr "Операционная Система (ОС)"
+msgstr "Операционная система (ОС)"
 
 #: src/System.py:62 src/System.py:118
 msgid "Computer"
@@ -1263,7 +1269,8 @@ msgstr "Flatpak"
 
 #: src/System.py:228
 msgid "Number of installed Flatpak applications and runtimes"
-msgstr "Количество установленных Flatpak приложений и запушенных"
+msgstr ""
+"Количество установленных Flatpak приложений и рантаймов (сред выполнения)"
 
 #: src/System.py:234
 msgid "Tkinter Version"
@@ -1271,7 +1278,7 @@ msgstr "Версия Tkinter"
 
 #: src/System.py:236 src/System.py:244
 msgid "Version for the currently running software"
-msgstr "Текущая версия запускаемого приложения"
+msgstr "Версия текущего запуска"
 
 #: src/System.py:242
 msgid "Python Version"
@@ -1279,7 +1286,7 @@ msgstr "Версия Python"
 
 #: src/System.py:253
 msgid "Graphical User Interface (GUI)"
-msgstr "Графический пользовательский интерфейс (GUI):"
+msgstr "Графический интерфейс (GUI)"
 
 #: src/System.py:257
 msgid "Desktop Environment"
@@ -1295,7 +1302,7 @@ msgstr "Оконный менеджер"
 
 #: src/System.py:278
 msgid "Display Manager"
-msgstr "Менеджер отображения"
+msgstr "Менеджер входа"
 
 #: src/UsersDetails.py:33
 msgid "User Details"
