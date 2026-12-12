@@ -195,7 +195,7 @@ msgstr "Свойства"
 
 #: src/Disk.py:205
 msgid "Parent Name"
-msgstr "Устройство"
+msgstr "Расположен"
 
 #: src/Disk.py:225 src/Libsysmon.py:2068 src/Libsysmon.py:2088
 #: src/Libsysmon.py:2132 src/ServicesDetails.py:180
