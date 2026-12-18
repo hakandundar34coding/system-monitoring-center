@@ -85,6 +85,10 @@ class MainWindow():
         Generate main window GUI.
         """
 
+        # Set "locale" translation function for translation text in function outputs.
+        # This is required for translations in Libsysmon.py module.
+        Libsysmon.set_translation_func(_tr)
+
         # Application window
         # Class name defined for taskbar image of the application. Same thing is defined in .desktop file.
         self.main_window = tk.Tk(className="smc_window")
