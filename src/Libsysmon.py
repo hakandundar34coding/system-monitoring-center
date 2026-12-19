@@ -1973,6 +1973,8 @@ def get_physical_ram():
                 if memory_online_offline_value == "0":
                     total_offline_memory = total_offline_memory + block_size
         total_physical_ram = (total_online_memory + total_offline_memory)
+        # Get physical RAM with reserved video memory
+        total_physical_ram = get_physical_ram_with_reserved_graphic_memory(total_physical_ram)
 
     # Try to get physical RAM for RB Pi devices.
     else:
@@ -1987,6 +1989,26 @@ def get_physical_ram():
             total_physical_ram = "-"
 
     return total_physical_ram
+
+
+def get_physical_ram_with_reserved_graphic_memory(total_physical_ram):
+        # Get physical RAM with reserved video memory (For systems with AMD iGPU).
+
+        gpu_list, gpu_device_path_list, gpu_device_sub_path_list, default_gpu = get_gpu_list_and_boot_vga()
+        gpu_number = gpu_list.index(default_gpu)
+        gpu_device_model_name, device_vendor_id = get_device_model_name_vendor_id(gpu_number, gpu_list, gpu_device_path_list, gpu_device_sub_path_list)
+
+        # Check if iGPU vendor is AMD.
+        if device_vendor_id == "v00001002":
+            #with open("/sys/class/drm/card0/device/mem_info_vram_total") as reader:
+            with open(gpu_device_path_list[gpu_number] + gpu_device_sub_path_list[gpu_number] + "mem_info_vram_total") as reader:
+                igpu_video_ram = int(reader.read())
+        else:
+            igpu_video_ram = 0
+
+        total_physical_ram = total_physical_ram + igpu_video_ram
+
+        return total_physical_ram
 
 
 def get_ram_hardware_info():
