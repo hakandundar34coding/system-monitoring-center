@@ -208,7 +208,7 @@ msgstr "Файловая система"
 
 #: src/Disk.py:255
 msgid "Mass Storage"
-msgstr "Полная"
+msgstr "Физическая"
 
 #: src/Disk.py:295
 msgid "Label (File System)"
