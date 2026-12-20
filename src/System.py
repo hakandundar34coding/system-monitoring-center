@@ -367,7 +367,11 @@ class System:
         performance_memory_data_precision = Config.performance_memory_data_precision
         performance_memory_data_unit = Config.performance_memory_data_unit
         memory_info = Libsysmon.get_memory_info()
-        ram_total = memory_info["ram_total"]
+        try:
+            total_physical_ram = Libsysmon.get_physical_ram()
+            ram_total = total_physical_ram
+        except Exception:  
+            ram_total = memory_info["ram_total"]
         swap_total = memory_info["swap_total"]
         ram_capacity_text = Libsysmon.data_unit_converter("data", "none", ram_total, performance_memory_data_unit, performance_memory_data_precision)
         swap_capacity_text = Libsysmon.data_unit_converter("data", "none", swap_total, 0, 1)
