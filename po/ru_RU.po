@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: system-monitoring-center\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-13 16:23+0300\n"
-"PO-Revision-Date: 2026-12-11 19:07+0300\n"
+"PO-Revision-Date: 2026-12-20 10:27+0300\n"
 "Last-Translator: algri14 <aliger14@mail.ru>\n"
 "Language-Team: \n"
 "Language: ru_RU\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.6\n"
 
 #: data/io.github.hakandundar34coding.system-monitoring-center.desktop.in:2
 #: src/MainWindow.py:97 src/MainWindow.py:570
@@ -40,11 +40,11 @@ msgstr "Многофункциональный системный монитор
 
 #: data/io.github.hakandundar34coding.system-monitoring-center.desktop.in:5
 msgid ""
-"System Monitor;Task Manager;Performance;CPU;RAM;Swap;Memory;Disk;Network;GPU;"
-"Processes;Users;Services;"
+"System Monitor;Task "
+"Manager;Performance;CPU;RAM;Swap;Memory;Disk;Network;GPU;Processes;Users;Services;"
 msgstr ""
-"Системный Монитор;Менеджер Задач;Мониторинг;CPU;GPU;RAM;Swap;Память;Диск;"
-"Сеть;Процессы;Пользователи;Службы;"
+"Системный Монитор;Менеджер "
+"Задач;Мониторинг;CPU;GPU;RAM;Swap;Память;Диск;Сеть;Процессы;Пользователи;Службы;"
 
 #: src/Common.py:268
 msgid "Show..."
@@ -791,9 +791,7 @@ msgid ""
 "Note: This tab is not reloaded automatically. Manually reload for changes."
 msgstr ""
 "Важно! Эта вкладка не обновляется автоматически. Обновите вручную, чтобы "
-"увидеть изменения.\n"
-"Термины, теряющие при переводе точность или длинные для интерфейса, "
-"оставлены в оригинале."
+"увидеть изменения."
 
 #: src/Services.py:96 src/Services.py:202
 msgid "Start"
