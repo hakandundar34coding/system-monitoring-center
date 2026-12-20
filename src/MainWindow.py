@@ -539,7 +539,7 @@ class MainWindow():
                             "pl": "ski007, K0RR, sdorpl, Artur Wdowik",
                             "pt_BR": "Bruno do Nascimento",
                             "pt_PT": "Hugo Carvalho, Ricardo Simões",
-                            "ru_RU": "badcast, akorny, krotesk",
+                            "ru_RU": "badcast, akorny, krotesk, algri",
                             "tr": "Hakan Dündar",
                             "zh_CN": "yuzh496",
                             "zh_TW": "csc-chicken"
