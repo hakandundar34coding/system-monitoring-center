@@ -244,11 +244,7 @@ class UsersDetails:
         # Set label text
         self.user_label.config(text=row_data_dict["user_name"])
         self.full_name_label.config(text=row_data_dict["full_name"])
-        if row_data_dict["logged_in"] == True:
-            selected_user_logged_in = _tr("Yes")
-        else:
-            selected_user_logged_in = _tr("No")
-        self.logged_in_label.config(text=selected_user_logged_in)
+        self.logged_in_label.config(text=row_data_dict["logged_in"])
         self.uid_label.config(text=str(row_data_dict["uid"]))
         self.gid_label.config(text=str(row_data_dict["gid"]))
         self.processes_label.config(text=str(row_data_dict["process_count"]))
