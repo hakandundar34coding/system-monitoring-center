@@ -2016,7 +2016,172 @@ def get_physical_ram_with_reserved_graphic_memory(total_physical_ram):
         return total_physical_ram
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 def get_ram_hardware_info():
+    """
+    Get RAM hardware information by using "dmidecode" command.
+    """
+
+    # Initial value of the variable
+    memory_ram_hardware_info = ""
+
+    # "sudo" has to be used for using "pkexec" to run "dmidecode" with root privileges.
+    command_list = ["pkexec", "sudo", "dmidecode", "-t", "16,17"]
+    if get_environment_type() == "flatpak":
+        command_list = ["flatpak-spawn", "--host"] + command_list
+    try:
+        dmidecode_output = (subprocess.run(command_list, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)).stdout.decode().strip()
+    except Exception:
+        dmidecode_output = "-"
+        memory_ram_hardware_info = "-"
+
+    dmidecode_output_lines = dmidecode_output.split("\n")
+
+    # Initial value of "maximum_capacity". This value will be used if value could not be get.
+    maximum_capacity = "-"
+    number_of_devices = "-"
+
+    # Perform the following operations if "Physical Memory Array" is found in "dmidecode_output" output. This information may not be available on some systems.
+    if "Physical Memory Array" in dmidecode_output:
+        for line in dmidecode_output_lines:
+            line = line.strip()
+            if line.startswith("Maximum Capacity:"):
+                maximum_capacity = line.split(":")[1].strip()
+                continue
+            if line.startswith("Number Of Devices:"):
+                number_of_devices = line.split(":")[1].strip()
+                continue
+    memory_ram_hardware_dict = {
+                                "maximum_capacity": maximum_capacity,
+                                "number_of_devices": number_of_devices
+                                }
+
+    # Perform the following operations if "Memory Device" is found in "dmidecode_output" output. This information may not be available on some systems.
+    if "Memory Device" in dmidecode_output:
+        data_per_slot = dmidecode_output.split("Memory Device")
+        # First element in this list is not information of memory device and it is deleted.
+        del data_per_slot[0]
+        for i, data in enumerate(data_per_slot):
+            data_lines = data.split("\n")
+            memory_size = "-"
+            memory_form_factor = "-"
+            memory_locator = "-"
+            memory_bank_locator = "-"
+            memory_type = "-"
+            memory_speed = "-"
+            memory_manufacturer = "-"
+            for line in data_lines:
+                line = line.strip()
+                if  line.startswith("Size:"):
+                    memory_size = line.split(":")[1].strip()
+                    continue
+                if line.startswith("Form Factor:"):
+                    memory_form_factor = line.split(":")[1].strip()
+                    continue
+                if line.startswith("Locator:"):
+                    memory_locator = line.split(":")[1].strip()
+                    continue
+                if line.startswith("Bank Locator:"):
+                    memory_bank_locator = line.split(":")[1].strip()
+                    continue
+                if line.startswith("Type:"):
+                    memory_type = line.split(":")[1].strip()
+                    continue
+                if line.startswith("Speed:"):
+                    memory_speed = line.split(":")[1].strip()
+                    continue
+                if line.startswith("Manufacturer:"):
+                    memory_manufacturer = line.split(":")[1].strip()
+                    continue
+
+            ram_slot_dict = {
+                            "memory_size": memory_size,
+                            "memory_form_factor": memory_form_factor,
+                            "memory_locator": memory_locator,
+                            "memory_bank_locator": memory_bank_locator,
+                            "memory_type": memory_type,
+                            "memory_speed": memory_speed,
+                            "memory_manufacturer": memory_manufacturer                   
+                            }
+
+            memory_ram_hardware_dict["slot" + str(i)] = ram_slot_dict
+
+    # Perform the following operations if "Memory Device" is not found in "dmidecode_output" output. This information may not be available on some systems.
+    if "Memory Device" not in dmidecode_output:
+        memory_size = "-"
+        memory_form_factor = "-"
+        memory_locator = "-"
+        memory_bank_locator = "-"
+        memory_type = "-"
+        memory_speed = "-"
+        memory_manufacturer = "-"
+
+        ram_slot_dict = {
+                        "memory_size": memory_size,
+                        "memory_form_factor": memory_form_factor,
+                        "memory_locator": memory_locator,
+                        "memory_bank_locator": memory_bank_locator,
+                        "memory_type": memory_type,
+                        "memory_speed": memory_speed,
+                        "memory_manufacturer": memory_manufacturer                   
+                        }
+
+        memory_ram_hardware_dict["slot" + str(0)] = ram_slot_dict
+
+    return memory_ram_hardware_dict
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def get_ram_hardware_info2():
     """
     Get RAM hardware information by using "dmidecode" command.
     """

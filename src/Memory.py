@@ -208,11 +208,7 @@ class Memory:
         # Show RAM hardware window
         if widget == self.ram_hardware_label:
             memory_ram_hardware_info = Libsysmon.get_ram_hardware_info()
-            self.ram_hardware_window_gui()
-            self.ram_hardware_win_label.configure(state="normal")
-            self.ram_hardware_win_label.delete(1.0, "end")
-            self.ram_hardware_win_label.insert(1.0, memory_ram_hardware_info)
-            self.ram_hardware_win_label.configure(state="disabled")
+            self.ram_hardware_window_gui(memory_ram_hardware_info)
 
         # Show swap details window
         if widget == self.swap_details_label:
@@ -223,7 +219,153 @@ class Memory:
             self.swap_details_update()
 
 
-    def ram_hardware_window_gui(self):
+    def ram_hardware_window_gui(self, memory_ram_hardware_info):
+        """
+        RAM hardware window GUI.
+        """
+
+        # Window
+        self.ram_hardware_window, frame = Common.window(MainWindow.main_window, _tr("Physical RAM"))
+
+
+
+
+        """main_frame = ttk.Frame(frame)
+        main_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
+        # Scrollbar (Text)
+        scrollbar_vertical = ttk.Scrollbar(frame, orient="vertical", command=main_frame.yview)
+        scrollbar_vertical.grid(row=0, column=1, sticky="ns", padx=0, pady=0)
+        scrollbar_horizontal = ttk.Scrollbar(frame, orient="horizontal", command=main_frame.xview)
+        scrollbar_horizontal.grid(row=1, column=0, sticky="ew", padx=0, pady=0)
+        main_frame['yscrollcommand'] = scrollbar_vertical.set
+        main_frame['xscrollcommand'] = scrollbar_horizontal.set"""
+
+
+
+
+
+        # Label (Maximum Capaticy)
+        label = Common.static_information_label(frame, text=_tr("Maximum Capaticy"))
+        label.grid(row=0, column=0, sticky="nsew", padx=0, pady=4)
+        # Label (Maximum Capaticy)
+        label = Common.static_information_label(frame, text=":")
+        label.grid(row=0, column=1, sticky="nsew", padx=5, pady=4)
+        # Label (Maximum Capaticy)
+        self.maximum_capacity = Common.dynamic_information_label(frame)
+        self.maximum_capacity.grid(row=0, column=2, sticky="nsew", padx=0, pady=4)
+
+        # Label (Number Of Devices)
+        label = Common.static_information_label(frame, text=_tr("Number Of Devices"))
+        label.grid(row=1, column=0, sticky="nsew", padx=0, pady=4)
+        # Label (Number Of Devices)
+        label = Common.static_information_label(frame, text=":")
+        label.grid(row=1, column=1, sticky="nsew", padx=5, pady=4)
+        # Label (Number Of Devices)
+        self.number_of_devices = Common.dynamic_information_label(frame)
+        self.number_of_devices.grid(row=1, column=2, sticky="nsew", padx=0, pady=4)
+
+
+        maximum_capacity = memory_ram_hardware_info["maximum_capacity"]
+        number_of_devices = memory_ram_hardware_info["number_of_devices"]
+
+        self.maximum_capacity.config(text=maximum_capacity)
+        self.number_of_devices.config(text=number_of_devices)
+
+
+        for i in range(int(memory_ram_hardware_info["number_of_devices"])):
+
+            separator = ttk.Separator(frame, orient="horizontal")
+            separator.grid(row=i*8+2, column=0, columnspan=3, sticky="nsew", padx=0, pady=30)
+
+            # Label (Capacity)
+            label = Common.static_information_label(frame, text=_tr("Capacity"))
+            label.grid(row=i*8+3, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Capacity)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+3, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Capacity)
+            self.memory_size = Common.dynamic_information_label(frame)
+            self.memory_size.grid(row=i*8+3, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Type)
+            label = Common.static_information_label(frame, text=_tr("Type"))
+            label.grid(row=i*8+4, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Type)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+4, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Type)
+            self.memory_type = Common.dynamic_information_label(frame)
+            self.memory_type.grid(row=i*8+4, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Speed)
+            label = Common.static_information_label(frame, text=_tr("Speed"))
+            label.grid(row=i*8+5, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Speed)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+5, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Speed)
+            self.memory_speed = Common.dynamic_information_label(frame)
+            self.memory_speed.grid(row=i*8+5, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Manufacturer)
+            label = Common.static_information_label(frame, text=_tr("Manufacturer"))
+            label.grid(row=i*8+6, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Manufacturer)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+6, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Manufacturer)
+            self.memory_manufacturer = Common.dynamic_information_label(frame)
+            self.memory_manufacturer.grid(row=i*8+6, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Form Factor)
+            label = Common.static_information_label(frame, text=_tr("Form Factor"))
+            label.grid(row=i*8+7, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Form Factor)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+7, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Form Factor)
+            self.memory_form_factor = Common.dynamic_information_label(frame)
+            self.memory_form_factor.grid(row=i*8+7, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Locator)
+            label = Common.static_information_label(frame, text=_tr("Locator"))
+            label.grid(row=i*8+8, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Locator)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+8, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Locator)
+            self.memory_locator = Common.dynamic_information_label(frame)
+            self.memory_locator.grid(row=i*8+8, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Bank Locator)
+            label = Common.static_information_label(frame, text=_tr("Bank Locator"))
+            label.grid(row=i*8+9, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Bank Locator)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*8+9, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Bank Locator)
+            self.memory_bank_locator = Common.dynamic_information_label(frame)
+            self.memory_bank_locator.grid(row=i*8+9, column=2, sticky="nsew", padx=0, pady=4)
+
+
+            memory_size = memory_ram_hardware_info["slot" + str(i)]["memory_size"]
+            memory_form_factor = memory_ram_hardware_info["slot" + str(i)]["memory_form_factor"]
+            memory_locator = memory_ram_hardware_info["slot" + str(i)]["memory_locator"]
+            memory_bank_locator = memory_ram_hardware_info["slot" + str(i)]["memory_bank_locator"]
+            memory_type = memory_ram_hardware_info["slot" + str(i)]["memory_type"]
+            memory_speed = memory_ram_hardware_info["slot" + str(i)]["memory_speed"]
+            memory_manufacturer = memory_ram_hardware_info["slot" + str(i)]["memory_manufacturer"]
+
+            self.memory_size.config(text=memory_size)
+            self.memory_form_factor.config(text=memory_form_factor)
+            self.memory_locator.config(text=memory_locator)
+            self.memory_bank_locator.config(text=memory_bank_locator)
+            self.memory_type.config(text=memory_type)
+            self.memory_speed.config(text=memory_speed)
+            self.memory_manufacturer.config(text=memory_manufacturer)
+
+
+    def ram_hardware_window_gui2(self):
         """
         RAM hardware window GUI.
         """
@@ -297,6 +439,9 @@ class Memory:
         memory_swap_details_text_list = [_tr("Partition"), _tr("File")]
 
         total_physical_ram = Libsysmon.get_physical_ram()
+
+        physical_memory_translation_list = [_tr("Maximum Capacity"), _tr("Number Of Devices"), _tr("Capacity"), _tr("Type"), 
+                                            _tr("Speed"), _tr("Manufacturer"), _tr("Form Factor"), _tr("Locator"), _tr("Bank Locator")]
 
         # Set Memory tab label texts by using information get
         if total_physical_ram != "-":
