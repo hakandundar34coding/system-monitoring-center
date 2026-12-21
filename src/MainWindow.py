@@ -539,7 +539,7 @@ class MainWindow():
                             "pl": "ski007, K0RR, sdorpl, Artur Wdowik",
                             "pt_BR": "Bruno do Nascimento",
                             "pt_PT": "Hugo Carvalho, Ricardo Simões",
-                            "ru_RU": "badcast, akorny, krotesk, algri",
+                            "ru_RU": "badcast, akorny, krotesk, algri14",
                             "tr": "Hakan Dündar",
                             "zh_CN": "yuzh496",
                             "zh_TW": "csc-chicken"
@@ -554,10 +554,10 @@ class MainWindow():
 
         # Define translators list
         try:
-            translators = '\n'.join(translators_dict[application_language_code].split(", "))
+            translators = ', '.join(translators_dict[application_language_code].split(", "))
         except Exception:
             try:
-                translators = '\n'.join(translators_dict[application_language_code_split].split(", "))
+                translators = ', '.join(translators_dict[application_language_code_split].split(", "))
             except Exception:
                 translators = "-"
         translators = _tr("Translated by") + ": " + translators
