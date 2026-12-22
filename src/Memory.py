@@ -232,7 +232,7 @@ class Memory:
         canvas2.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
         # Canvas (for scrollable Label)
-        canvas = tk.Canvas(canvas2, width=300, height=500)
+        canvas = tk.Canvas(canvas2, width=330, height=500)
         canvas.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
         # Frame (for scrollable Label)
