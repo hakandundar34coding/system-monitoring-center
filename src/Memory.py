@@ -225,32 +225,39 @@ class Memory:
         """
 
         # Window
-        self.ram_hardware_window, frame = Common.window(MainWindow.main_window, _tr("Physical RAM"))
+        self.ram_hardware_window, frame2 = Common.window(MainWindow.main_window, _tr("Physical RAM"))
 
+        # Canvas (for scrollable Label)
+        canvas2 = tk.Canvas(frame2)
+        canvas2.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
+        # Canvas (for scrollable Label)
+        canvas = tk.Canvas(canvas2, width=300, height=500)
+        canvas.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
+        # Frame (for scrollable Label)
+        frame = tk.Frame(canvas)
+        frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
-        """main_frame = ttk.Frame(frame)
-        main_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
-        # Scrollbar (Text)
-        scrollbar_vertical = ttk.Scrollbar(frame, orient="vertical", command=main_frame.yview)
+        # Scrollbar (for scrollable Label)
+        scrollbar_vertical = ttk.Scrollbar(canvas2, orient="vertical", command=canvas.yview)
         scrollbar_vertical.grid(row=0, column=1, sticky="ns", padx=0, pady=0)
-        scrollbar_horizontal = ttk.Scrollbar(frame, orient="horizontal", command=main_frame.xview)
+        scrollbar_horizontal = ttk.Scrollbar(canvas2, orient="horizontal", command=canvas.xview)
         scrollbar_horizontal.grid(row=1, column=0, sticky="ew", padx=0, pady=0)
-        main_frame['yscrollcommand'] = scrollbar_vertical.set
-        main_frame['xscrollcommand'] = scrollbar_horizontal.set"""
+        canvas['yscrollcommand'] = scrollbar_vertical.set
+        canvas['xscrollcommand'] = scrollbar_horizontal.set
+
+        canvas.create_window((0, 0), window=frame, anchor="nw")
+        frame.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
 
 
-
-
-
-        # Label (Maximum Capaticy)
-        label = Common.static_information_label(frame, text=_tr("Maximum Capaticy"))
+        # Label (Maximum Capacity)
+        label = Common.static_information_label(frame, text=_tr("Maximum Capacity"))
         label.grid(row=0, column=0, sticky="nsew", padx=0, pady=4)
-        # Label (Maximum Capaticy)
+        # Label (Maximum Capacity)
         label = Common.static_information_label(frame, text=":")
         label.grid(row=0, column=1, sticky="nsew", padx=5, pady=4)
-        # Label (Maximum Capaticy)
+        # Label (Maximum Capacity)
         self.maximum_capacity = Common.dynamic_information_label(frame)
         self.maximum_capacity.grid(row=0, column=2, sticky="nsew", padx=0, pady=4)
 
