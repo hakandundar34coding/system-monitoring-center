@@ -2184,66 +2184,6 @@ def get_swap_details_info():
     return memory_swap_details_info
 
 
-
-
-
-
-
-
-
-def get_swap_details_info2(performance_memory_data_precision=1, performance_memory_data_unit=0):
-    """
-    Get swap memory details information by reading "/proc/swaps" file.
-    """
-
-    # Set initial value of "memory_hardware_information_text".
-    memory_swap_details_info = ""
-
-    # Read "/proc/swaps" file for getting swap memory details.
-    # Systems may have more than one swap partition/file and this information can be read from this file.
-    with open("/proc/swaps") as reader:
-        proc_swaps_lines = reader.read().split("\n")
-
-    # Delete header indormation which is get from "/proc/swaps" file.
-    del proc_swaps_lines[0]
-
-    for line in proc_swaps_lines:
-        if line == "":
-            break
-        swap_name = "-"
-        swap_type = "-"
-        swap_size = "-"
-        swap_used = "-"
-        swap_priority = "-"
-        line_split = line.split()
-        swap_name = line_split[0].strip()
-        swap_type = line_split[1].strip().title()
-        # Values in this file are in KiB. They are converted to Bytes.
-        swap_size = int(line_split[2].strip()) * 1024
-        swap_size = f'{data_unit_converter("data", "none", swap_size, performance_memory_data_unit, performance_memory_data_precision)}'
-        swap_used = int(line_split[3].strip()) * 1024
-        swap_used = f'{data_unit_converter("data", "none", swap_used, performance_memory_data_unit, performance_memory_data_precision)}'
-        swap_priority = line_split[4].strip()
-        memory_swap_details_info = memory_swap_details_info + "\n" + _tr("Name") + " :    " + swap_name
-        memory_swap_details_info = memory_swap_details_info + "\n" + _tr("Type") + " :    " + _tr(swap_type)
-        memory_swap_details_info = memory_swap_details_info + "\n" + _tr("Capacity") + " :    " + swap_size
-        memory_swap_details_info = memory_swap_details_info + "\n" + _tr("Used") + " :    " + swap_used
-        memory_swap_details_info = memory_swap_details_info + "\n" + _tr("Priority") + " :    " + swap_priority
-        memory_swap_details_info = memory_swap_details_info + "\n"
-        memory_swap_details_info = memory_swap_details_info + "\n" + "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -" + "\n"
-
-    # In order to remove this string from the last line.
-    memory_swap_details_info = memory_swap_details_info.strip("\n- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n")
-
-    # Remove empty lines.
-    memory_swap_details_info = memory_swap_details_info.strip()
-
-    if memory_swap_details_info.strip() == "":
-        memory_swap_details_info = "-"
-
-    return memory_swap_details_info
-
-
 # ***********************************************************************************************
 #                                           Disk
 # ***********************************************************************************************
