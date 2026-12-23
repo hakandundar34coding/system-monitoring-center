@@ -2143,10 +2143,6 @@ def get_swap_details_info():
     with open("/proc/swaps") as reader:
         proc_swaps_lines = reader.read().split("\n")
 
-
-    with open("/home/asush/Masaüstü/def") as reader:
-        proc_swaps_lines = reader.read().split("\n")
-
     # Delete header indormation which is get from "/proc/swaps" file.
     del proc_swaps_lines[0]
 

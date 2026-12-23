@@ -276,6 +276,8 @@ class Memory:
         self.maximum_capacity.config(text=maximum_capacity)
         self.number_of_devices.config(text=number_of_devices)
 
+        if number_of_devices == "-":
+            memory_ram_hardware_info["number_of_devices"] = 0
 
         for i in range(int(memory_ram_hardware_info["number_of_devices"])):
 
@@ -419,8 +421,10 @@ class Memory:
         self.number_of_devices = Common.dynamic_information_label(frame)
         self.number_of_devices.grid(row=0, column=2, sticky="nsew", padx=0, pady=4)
 
-
-        number_of_devices = len(memory_swap_details_info)
+        if memory_swap_details_info != "-":
+            number_of_devices = len(memory_swap_details_info)
+        else:
+            number_of_devices = "-"
 
         self.number_of_devices.config(text=number_of_devices)
 
@@ -480,12 +484,18 @@ class Memory:
             self.swap_priority = Common.dynamic_information_label(frame)
             self.swap_priority.grid(row=i*6+6, column=2, sticky="nsew", padx=0, pady=4)
 
-
-            swap_name = memory_swap_details_info[name]["swap_name"]
-            swap_type = memory_swap_details_info[name]["swap_type"]
-            swap_size = memory_swap_details_info[name]["swap_size"]
-            swap_used = memory_swap_details_info[name]["swap_used"]
-            swap_priority = memory_swap_details_info[name]["swap_priority"]
+            if memory_swap_details_info != "-":
+                swap_name = memory_swap_details_info[name]["swap_name"]
+                swap_type = memory_swap_details_info[name]["swap_type"]
+                swap_size = memory_swap_details_info[name]["swap_size"]
+                swap_used = memory_swap_details_info[name]["swap_used"]
+                swap_priority = memory_swap_details_info[name]["swap_priority"]
+            else:
+                swap_name = "-"
+                swap_type = "-"
+                swap_size = "-"
+                swap_used = "-"
+                swap_priority = "-"
 
             self.swap_name.config(text=swap_name)
             self.swap_type.config(text=swap_type)
