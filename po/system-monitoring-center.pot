@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:17+0300\n"
+"POT-Creation-Date: 2026-12-23 17:25+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,7 +127,7 @@ msgid "CPU Usage (Per Core)"
 msgstr ""
 
 #: src/Disk.py:56 src/Disk.py:191 src/Disk.py:195 src/Disk.py:341
-#: src/Libsysmon.py:2217 src/MainWindow.py:198 src/MainWindow.py:308
+#: src/Libsysmon.py:2222 src/MainWindow.py:198 src/MainWindow.py:308
 #: src/ProcessesDetails.py:60 src/SettingsWindow.py:72
 #: src/SettingsWindow.py:889 src/SettingsWindow.py:1196
 msgid "Disk"
@@ -165,8 +165,8 @@ msgstr ""
 msgid "System Disk"
 msgstr ""
 
-#: src/Disk.py:131 src/Disk.py:154 src/Disk.py:275 src/Libsysmon.py:2161
-#: src/Memory.py:111 src/Memory.py:154 src/Memory.py:164
+#: src/Disk.py:131 src/Disk.py:154 src/Disk.py:275 src/Memory.py:111
+#: src/Memory.py:154 src/Memory.py:164 src/Memory.py:468 src/Memory.py:537
 msgid "Used"
 msgstr ""
 
@@ -174,9 +174,9 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: src/Disk.py:161 src/Disk.py:245 src/Disk.py:255 src/Libsysmon.py:2094
-#: src/Libsysmon.py:2114 src/Libsysmon.py:2160 src/Memory.py:121
-#: src/Memory.py:180 src/Memory.py:305
+#: src/Disk.py:161 src/Disk.py:245 src/Disk.py:255 src/Memory.py:121
+#: src/Memory.py:180 src/Memory.py:288 src/Memory.py:458 src/Memory.py:534
+#: src/Memory.py:537 src/Memory.py:544
 msgid "Capacity"
 msgstr ""
 
@@ -189,8 +189,8 @@ msgstr ""
 msgid "Parent Name"
 msgstr ""
 
-#: src/Disk.py:225 src/Libsysmon.py:2095 src/Libsysmon.py:2115
-#: src/Libsysmon.py:2159 src/ServicesDetails.py:180
+#: src/Disk.py:225 src/Memory.py:298 src/Memory.py:448 src/Memory.py:534
+#: src/Memory.py:537 src/ServicesDetails.py:180
 msgid "Type"
 msgstr ""
 
@@ -263,91 +263,51 @@ msgstr ""
 msgid "Connections"
 msgstr ""
 
-#: src/Libsysmon.py:1825 src/Libsysmon.py:2253 src/Libsysmon.py:2254
-#: src/Libsysmon.py:2280 src/Libsysmon.py:2282 src/Libsysmon.py:2554
-#: src/Libsysmon.py:2556 src/Libsysmon.py:2650 src/Libsysmon.py:2670
-#: src/Libsysmon.py:2894 src/Libsysmon.py:2896
+#: src/Libsysmon.py:1825 src/Libsysmon.py:2258 src/Libsysmon.py:2259
+#: src/Libsysmon.py:2285 src/Libsysmon.py:2287 src/Libsysmon.py:2559
+#: src/Libsysmon.py:2561 src/Libsysmon.py:2655 src/Libsysmon.py:2675
+#: src/Libsysmon.py:2899 src/Libsysmon.py:2901
 msgid "Unknown"
 msgstr ""
 
-#: src/Libsysmon.py:2053
-msgid "Maximum Capacity"
-msgstr ""
-
-#: src/Libsysmon.py:2054
-msgid "Number Of Devices"
-msgstr ""
-
-#: src/Libsysmon.py:2096 src/Libsysmon.py:2116
-msgid "Speed"
-msgstr ""
-
-#: src/Libsysmon.py:2097 src/Libsysmon.py:2117
-msgid "Manufacturer"
-msgstr ""
-
-#: src/Libsysmon.py:2098 src/Libsysmon.py:2118
-msgid "Form Factor"
-msgstr ""
-
-#: src/Libsysmon.py:2099 src/Libsysmon.py:2119
-msgid "Locator"
-msgstr ""
-
-#: src/Libsysmon.py:2100 src/Libsysmon.py:2120
-msgid "Bank Locator"
-msgstr ""
-
-#: src/Libsysmon.py:2158 src/Processes.py:85 src/Processes.py:675
-#: src/ProcessesDetails.py:89 src/Services.py:318 src/ServicesDetails.py:60
-#: src/SettingsWindow.py:1219 src/SettingsWindow.py:1718 src/System.py:143
-#: src/System.py:169
-msgid "Name"
-msgstr ""
-
-#: src/Libsysmon.py:2162 src/Processes.py:688 src/ProcessesDetails.py:129
-#: src/SettingsWindow.py:1286
-msgid "Priority"
-msgstr ""
-
-#: src/Libsysmon.py:2204 src/Libsysmon.py:2219 src/Memory.py:297
+#: src/Libsysmon.py:2209 src/Libsysmon.py:2224 src/Memory.py:530
 msgid "Partition"
 msgstr ""
 
-#: src/Libsysmon.py:2298 src/Memory.py:149 src/Performance.py:207
+#: src/Libsysmon.py:2303 src/Memory.py:149 src/Performance.py:207
 #: src/Summary.py:1034
 msgid "Swap"
 msgstr ""
 
-#: src/Libsysmon.py:2389 src/Libsysmon.py:2390 src/Libsysmon.py:2391
-#: src/Libsysmon.py:2392 src/Libsysmon.py:2394
+#: src/Libsysmon.py:2394 src/Libsysmon.py:2395 src/Libsysmon.py:2396
+#: src/Libsysmon.py:2397 src/Libsysmon.py:2399
 msgid "Not mounted"
 msgstr ""
 
-#: src/Libsysmon.py:2484 src/Libsysmon.py:2646 src/Libsysmon.py:2694
-#: src/Libsysmon.py:2794 src/Libsysmon.py:2797 src/Libsysmon.py:4587
-#: src/Services.py:340 src/UsersDetails.py:248
+#: src/Libsysmon.py:2489 src/Libsysmon.py:2651 src/Libsysmon.py:2699
+#: src/Libsysmon.py:2799 src/Libsysmon.py:2802 src/Libsysmon.py:4592
+#: src/Services.py:340
 msgid "Yes"
 msgstr ""
 
-#: src/Libsysmon.py:2486 src/Libsysmon.py:2648 src/Libsysmon.py:2799
-#: src/Libsysmon.py:4589 src/Services.py:340 src/UsersDetails.py:250
+#: src/Libsysmon.py:2491 src/Libsysmon.py:2653 src/Libsysmon.py:2804
+#: src/Libsysmon.py:4594 src/Services.py:340
 msgid "No"
 msgstr ""
 
-#: src/Libsysmon.py:2565
+#: src/Libsysmon.py:2570
 msgid "Virtual Network Interface"
 msgstr ""
 
-#: src/Libsysmon.py:2576
+#: src/Libsysmon.py:2581
 msgid "Ethernet"
 msgstr ""
 
-#: src/Libsysmon.py:2578
+#: src/Libsysmon.py:2583
 msgid "Wi-Fi"
 msgstr ""
 
-#: src/Libsysmon.py:5075
+#: src/Libsysmon.py:5080
 msgid "Virtual Machine"
 msgstr ""
 
@@ -370,7 +330,7 @@ msgid "About"
 msgstr ""
 
 #: src/MainWindow.py:186 src/MainWindow.py:972 src/Memory.py:106
-#: src/Memory.py:305 src/Performance.py:203 src/Performance.py:207
+#: src/Memory.py:544 src/Performance.py:203 src/Performance.py:207
 #: src/SettingsWindow.py:761 src/Summary.py:981 src/System.py:378
 msgid "RAM"
 msgstr ""
@@ -451,7 +411,7 @@ msgstr ""
 msgid "CPU core selection affects only frequency and cache memory information."
 msgstr ""
 
-#: src/MainWindow.py:972 src/Memory.py:256 src/Memory.py:342
+#: src/MainWindow.py:972 src/Memory.py:384 src/Memory.py:581
 #: src/ProcessesDetails.py:421 src/System.py:378
 msgid "Swap Memory"
 msgstr ""
@@ -472,11 +432,55 @@ msgstr ""
 msgid "Hardware"
 msgstr ""
 
-#: src/Memory.py:232 src/Memory.py:303
+#: src/Memory.py:226 src/Memory.py:541
 msgid "Physical RAM"
 msgstr ""
 
-#: src/Memory.py:297 src/ProcessesDetails.py:64
+#: src/Memory.py:253 src/Memory.py:534
+msgid "Maximum Capacity"
+msgstr ""
+
+#: src/Memory.py:263 src/Memory.py:415 src/Memory.py:534
+msgid "Number Of Devices"
+msgstr ""
+
+#: src/Memory.py:308 src/Memory.py:535
+msgid "Speed"
+msgstr ""
+
+#: src/Memory.py:318 src/Memory.py:535
+msgid "Manufacturer"
+msgstr ""
+
+#: src/Memory.py:328 src/Memory.py:535
+msgid "Form Factor"
+msgstr ""
+
+#: src/Memory.py:338 src/Memory.py:535
+msgid "Locator"
+msgstr ""
+
+#: src/Memory.py:348 src/Memory.py:535
+msgid "Bank Locator"
+msgstr ""
+
+#: src/Memory.py:391
+msgid "This page is not reloaded automatically."
+msgstr ""
+
+#: src/Memory.py:438 src/Memory.py:537 src/Processes.py:85 src/Processes.py:675
+#: src/ProcessesDetails.py:89 src/Services.py:318 src/ServicesDetails.py:60
+#: src/SettingsWindow.py:1219 src/SettingsWindow.py:1718 src/System.py:143
+#: src/System.py:169
+msgid "Name"
+msgstr ""
+
+#: src/Memory.py:478 src/Memory.py:537 src/Processes.py:688
+#: src/ProcessesDetails.py:129 src/SettingsWindow.py:1286
+msgid "Priority"
+msgstr ""
+
+#: src/Memory.py:530 src/ProcessesDetails.py:64
 msgid "File"
 msgstr ""
 
