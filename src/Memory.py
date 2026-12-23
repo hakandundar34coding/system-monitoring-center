@@ -212,10 +212,8 @@ class Memory:
 
         # Show swap details window
         if widget == self.swap_details_label:
-            memory_swap_details_info = Libsysmon.get_swap_details_info(Config.performance_memory_data_precision, Config.performance_memory_data_unit)
-            self.swap_details_window_gui()
-            self.swap_details_win_label.configure(state="normal")
-            #self.swap_details_info_get()
+            memory_swap_details_info = Libsysmon.get_swap_details_info()
+            self.swap_details_window_gui(memory_swap_details_info)
             self.swap_details_update()
 
 
@@ -372,67 +370,143 @@ class Memory:
             self.memory_manufacturer.config(text=memory_manufacturer)
 
 
-    def ram_hardware_window_gui2(self):
-        """
-        RAM hardware window GUI.
-        """
-
-        # Window
-        self.ram_hardware_window, frame = Common.window(MainWindow.main_window, _tr("Physical RAM"))
-
-        # Text
-        self.ram_hardware_win_label = tk.Text(frame, font=Common.font_system)
-        self.ram_hardware_win_label.delete(1.0, "end")
-        self.ram_hardware_win_label.insert(1.0, "--")
-        self.ram_hardware_win_label.configure(relief="flat")
-        self.ram_hardware_win_label.configure(state="disabled")
-        self.ram_hardware_win_label.grid(row=0, column=0, sticky="nsew", padx=0, pady=0)
-        # Scrollbar (Text)
-        scrollbar_vertical = ttk.Scrollbar(frame, orient="vertical", command=self.ram_hardware_win_label.yview)
-        scrollbar_vertical.grid(row=0, column=1, sticky="ns", padx=0, pady=0)
-        scrollbar_horizontal = ttk.Scrollbar(frame, orient="horizontal", command=self.ram_hardware_win_label.xview)
-        scrollbar_horizontal.grid(row=1, column=0, sticky="ew", padx=0, pady=0)
-        self.ram_hardware_win_label['yscrollcommand'] = scrollbar_vertical.set
-        self.ram_hardware_win_label['xscrollcommand'] = scrollbar_horizontal.set
-
-
-    def swap_details_window_gui(self):
+    def swap_details_window_gui(self, memory_swap_details_info):
         """
         Swap details window GUI.
         """
 
-        # Window
-        self.swap_details_window, frame = Common.window(MainWindow.main_window, _tr("Swap Memory"))
+        performance_memory_data_precision = Config.performance_memory_data_precision
+        performance_memory_data_unit = Config.performance_memory_data_unit
 
-        # Text
-        self.swap_details_win_label = tk.Text(frame, font=Common.font_system)
-        self.swap_details_win_label.delete(1.0, "end")
-        self.swap_details_win_label.insert(1.0, "--")
-        self.swap_details_win_label.configure(relief="flat")
-        self.swap_details_win_label.configure(state="disabled")
-        self.swap_details_win_label.grid(row=0, column=0, sticky="nsew", padx=0, pady=0)
-        # Scrollbar (Text)
-        scrollbar_vertical = ttk.Scrollbar(frame, orient="vertical", command=self.swap_details_win_label.yview)
+        # Window
+        self.swap_details_window, frame2 = Common.window(MainWindow.main_window, _tr("Swap Memory"))
+
+        # Canvas (for scrollable Label)
+        canvas2 = tk.Canvas(frame2)
+        canvas2.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
+
+        # Label (This page is not reloaded automatically.)
+        label = Common.static_information_label(frame2, text=_tr("This page is not reloaded automatically."))
+        label.grid(row=1, column=0, sticky="nsew", padx=0, pady=4)
+
+        # Canvas (for scrollable Label)
+        canvas = tk.Canvas(canvas2, width=330, height=500)
+        canvas.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
+
+        # Frame (for scrollable Label)
+        frame = tk.Frame(canvas)
+        frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
+
+        # Scrollbar (for scrollable Label)
+        scrollbar_vertical = ttk.Scrollbar(canvas2, orient="vertical", command=canvas.yview)
         scrollbar_vertical.grid(row=0, column=1, sticky="ns", padx=0, pady=0)
-        scrollbar_horizontal = ttk.Scrollbar(frame, orient="horizontal", command=self.swap_details_win_label.xview)
+        scrollbar_horizontal = ttk.Scrollbar(canvas2, orient="horizontal", command=canvas.xview)
         scrollbar_horizontal.grid(row=1, column=0, sticky="ew", padx=0, pady=0)
-        self.swap_details_win_label['yscrollcommand'] = scrollbar_vertical.set
-        self.swap_details_win_label['xscrollcommand'] = scrollbar_horizontal.set
+        canvas['yscrollcommand'] = scrollbar_vertical.set
+        canvas['xscrollcommand'] = scrollbar_horizontal.set
+
+        canvas.create_window((0, 0), window=frame, anchor="nw")
+        frame.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+
+
+        # Label (Number Of Devices)
+        label = Common.static_information_label(frame, text=_tr("Number Of Devices"))
+        label.grid(row=0, column=0, sticky="nsew", padx=0, pady=4)
+        # Label (Number Of Devices)
+        label = Common.static_information_label(frame, text=":")
+        label.grid(row=0, column=1, sticky="nsew", padx=5, pady=4)
+        # Label (Number Of Devices)
+        self.number_of_devices = Common.dynamic_information_label(frame)
+        self.number_of_devices.grid(row=0, column=2, sticky="nsew", padx=0, pady=4)
+
+
+        number_of_devices = len(memory_swap_details_info)
+
+        self.number_of_devices.config(text=number_of_devices)
+
+
+        for i, name in enumerate(memory_swap_details_info):
+
+            separator = ttk.Separator(frame, orient="horizontal")
+            separator.grid(row=i*6+1, column=0, columnspan=3, sticky="nsew", padx=0, pady=30)
+
+            # Label (Name)
+            label = Common.static_information_label(frame, text=_tr("Name"))
+            label.grid(row=i*6+2, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Name)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*6+2, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Name)
+            self.swap_name = Common.dynamic_information_label(frame)
+            self.swap_name.grid(row=i*6+2, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Type)
+            label = Common.static_information_label(frame, text=_tr("Type"))
+            label.grid(row=i*6+3, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Type)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*6+3, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Type)
+            self.swap_type = Common.dynamic_information_label(frame)
+            self.swap_type.grid(row=i*6+3, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Capacity)
+            label = Common.static_information_label(frame, text=_tr("Capacity"))
+            label.grid(row=i*6+4, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Capacity)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*6+4, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Capacity)
+            self.swap_size = Common.dynamic_information_label(frame)
+            self.swap_size.grid(row=i*6+4, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Used)
+            label = Common.static_information_label(frame, text=_tr("Used"))
+            label.grid(row=i*6+5, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Used)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*6+5, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Used)
+            self.swap_used = Common.dynamic_information_label(frame)
+            self.swap_used.grid(row=i*6+5, column=2, sticky="nsew", padx=0, pady=4)
+
+            # Label (Priority)
+            label = Common.static_information_label(frame, text=_tr("Priority"))
+            label.grid(row=i*6+6, column=0, sticky="nsew", padx=0, pady=4)
+            # Label (Priority)
+            label = Common.static_information_label(frame, text=":")
+            label.grid(row=i*6+6, column=1, sticky="nsew", padx=5, pady=4)
+            # Label (Priority)
+            self.swap_priority = Common.dynamic_information_label(frame)
+            self.swap_priority.grid(row=i*6+6, column=2, sticky="nsew", padx=0, pady=4)
+
+
+            swap_name = memory_swap_details_info[name]["swap_name"]
+            swap_type = memory_swap_details_info[name]["swap_type"]
+            swap_size = memory_swap_details_info[name]["swap_size"]
+            swap_used = memory_swap_details_info[name]["swap_used"]
+            swap_priority = memory_swap_details_info[name]["swap_priority"]
+
+            self.swap_name.config(text=swap_name)
+            self.swap_type.config(text=swap_type)
+            self.swap_size.config(text=Libsysmon.data_unit_converter("data", "none", swap_size, performance_memory_data_unit, performance_memory_data_precision))
+            self.swap_used.config(text=Libsysmon.data_unit_converter("data", "none", swap_used, performance_memory_data_unit, performance_memory_data_precision))
+            self.swap_priority.config(text=swap_priority)
 
 
     def swap_details_update(self, *args):
         """
         Update swap memory information on the swap details window.
         """
+        return
+        for child in self.swap_details_window.winfo_children():
+            child.destroy()
 
-        memory_swap_details_info = Libsysmon.get_swap_details_info(Config.performance_memory_data_precision, Config.performance_memory_data_unit)
-        if memory_swap_details_info.strip() == "":
-            memory_swap_details_info = "-"
+        frame = ttk.Frame(self.swap_details_window)
+        frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
 
-        self.swap_details_win_label.configure(state="normal")
-        self.swap_details_win_label.delete(1.0, "end")
-        self.swap_details_win_label.insert(1.0, memory_swap_details_info)
-        self.swap_details_win_label.configure(state="disabled")
+        memory_swap_details_info = Libsysmon.get_swap_details_info()
+        self.swap_details_window_gui(memory_swap_details_info)
 
         self.swap_details_window.after(int(Config.update_interval*1000), self.swap_details_update)
 
@@ -449,6 +523,8 @@ class Memory:
 
         physical_memory_translation_list = [_tr("Maximum Capacity"), _tr("Number Of Devices"), _tr("Capacity"), _tr("Type"), 
                                             _tr("Speed"), _tr("Manufacturer"), _tr("Form Factor"), _tr("Locator"), _tr("Bank Locator")]
+
+        swap_memory_translation_list = [_tr("Name"), _tr("Type"), _tr("Capacity"), _tr("Used"), _tr("Priority")]
 
         # Set Memory tab label texts by using information get
         if total_physical_ram != "-":

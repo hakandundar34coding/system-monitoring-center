@@ -2130,7 +2130,68 @@ def get_ram_hardware_info():
     return memory_ram_hardware_dict
 
 
-def get_swap_details_info(performance_memory_data_precision=1, performance_memory_data_unit=0):
+def get_swap_details_info():
+    """
+    Get swap memory details information by reading "/proc/swaps" file.
+    """
+
+    # Set initial value of "memory_hardware_information_text".
+    memory_swap_details_info = ""
+
+    # Read "/proc/swaps" file for getting swap memory details.
+    # Systems may have more than one swap partition/file and this information can be read from this file.
+    with open("/proc/swaps") as reader:
+        proc_swaps_lines = reader.read().split("\n")
+
+
+    with open("/home/asush/Masaüstü/def") as reader:
+        proc_swaps_lines = reader.read().split("\n")
+
+    # Delete header indormation which is get from "/proc/swaps" file.
+    del proc_swaps_lines[0]
+
+    memory_swap_details_info = {}
+
+    for line in proc_swaps_lines:
+        if line == "":
+            break
+        swap_name = "-"
+        swap_type = "-"
+        swap_size = "-"
+        swap_used = "-"
+        swap_priority = "-"
+        line_split = line.split()
+        swap_name = line_split[0].strip()
+        swap_type = line_split[1].strip().title()
+        # Values in this file are in KiB. They are converted to Bytes.
+        swap_size = int(line_split[2].strip()) * 1024
+        swap_used = int(line_split[3].strip()) * 1024
+        swap_priority = line_split[4].strip()
+
+        memory_swap_dict = {
+                           "swap_name": swap_name,
+                           "swap_type": swap_type,
+                           "swap_size": swap_size,
+                           "swap_used": swap_used,
+                           "swap_priority": swap_priority
+                           }
+
+        memory_swap_details_info[swap_name] = memory_swap_dict
+
+    if memory_swap_details_info == {}:
+        memory_swap_details_info = "-"
+
+    return memory_swap_details_info
+
+
+
+
+
+
+
+
+
+def get_swap_details_info2(performance_memory_data_precision=1, performance_memory_data_unit=0):
     """
     Get swap memory details information by reading "/proc/swaps" file.
     """
