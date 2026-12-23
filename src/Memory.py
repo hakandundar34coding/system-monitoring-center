@@ -530,6 +530,7 @@ class Memory:
         if total_physical_ram != "-":
             self.device_vendor_model_label.config(text=_tr("Physical RAM") + ": " + str(Libsysmon.data_unit_converter("data", "none", total_physical_ram, 0, 1)))
         else:
+            ram_total = Libsysmon.get_memory_info()["ram_total"]
             self.device_vendor_model_label.config(text=_tr("RAM") + " - " + _tr("Capacity") + ": " + str(Libsysmon.data_unit_converter("data", "none", ram_total, 0, 1)))
 
         self.initial_already_run = 1
