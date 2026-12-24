@@ -1,5 +1,13 @@
 # System Monitoring Center
 
+### v3.6.0 (24.12.2026)
+  * GUI improvements for physical memory and swap memory sindows
+  * Memory size is changed to physical memory size (System tab)
+  * Fix: Physical memory size on systems with AMD iGPU
+  * Fix: User logged in information (User Details)
+  * Fix: Some translations are not displayed
+  * Updated Portuguese, Russian and Turkish translations
+
 ### v3.5.0 (14.11.2026)
   * Improvements for Tk version detection
   * Updated Portuguese translations

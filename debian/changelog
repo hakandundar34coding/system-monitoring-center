@@ -1,3 +1,14 @@
+system-monitoring-center (3.6.0) unstable; urgency=medium
+
+  * GUI improvements for physical memory and swap memory sindows
+  * Memory size is changed to physical memory size (System tab)
+  * Fix: Physical memory size on systems with AMD iGPU
+  * Fix: User logged in information (User Details)
+  * Fix: Some translations are not displayed
+  * Updated Portuguese, Russian and Turkish translations
+
+ -- Hakan Dündar <hakandundar34@gmail.com>  Thu, 24 Dec 2026 09:00:00 +0300
+
 system-monitoring-center (3.5.0) unstable; urgency=medium
 
   * Improvements for Tk version detection

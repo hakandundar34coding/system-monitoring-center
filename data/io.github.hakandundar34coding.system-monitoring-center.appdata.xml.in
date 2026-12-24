@@ -107,6 +107,18 @@
     </screenshot>
   </screenshots>
   <releases>
+        <release version="3.6.0" date="2026-12-24">
+      <description>
+        <ul>
+          <li>GUI improvements for physical memory and swap memory sindows</li>
+          <li>Memory size is changed to physical memory size (System tab)</li>
+          <li>Fix: Physical memory size on systems with AMD iGPU</li>
+          <li>Fix: User logged in information (User Details)</li>
+          <li>Fix: Some translations are not displayed</li>
+          <li>Updated Portuguese, Russian and Turkish translations</li>
+        </ul>
+      </description>
+    </release>
       <release version="3.5.0" date="2026-11-14">
       <description>
         <ul>
