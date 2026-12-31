@@ -340,11 +340,6 @@ class Services:
 
     def treeview_header_right_click_menu_gui(self, event):
 
-        try:
-            self.treeview_header_right_click_menu.unpost()
-        except AttributeError:
-            pass
-
         self.services_rc_name_var = tk.IntVar()
         self.services_rc_status_var = tk.IntVar()
         self.services_rc_main_pid_var = tk.IntVar()
