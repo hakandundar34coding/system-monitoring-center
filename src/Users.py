@@ -116,8 +116,18 @@ class Users:
 
     def on_right_click(self, event):
 
+        try:
+            self.treeview_header_right_click_menu.unpost()
+        except AttributeError:
+            pass
+
         # Show menu if treeview header is right clicked.
         self.treeview_header_press_event(event)
+
+        try:
+            self.right_click_menu.unpost()
+        except AttributeError:
+            pass
 
         # Return if treeview header is clicked.
         region = self.treeview.identify_region(event.x, event.y)
