@@ -129,6 +129,7 @@ class Services:
 
     def on_right_click(self, event):
 
+        # Hide existing menu if it is shown.
         try:
             self.treeview_header_right_click_menu.unpost()
         except AttributeError:
@@ -137,6 +138,7 @@ class Services:
         # Show menu if treeview header is right clicked.
         self.treeview_header_press_event(event)
 
+        # Hide existing menu if it is shown.
         try:
             self.right_click_menu.unpost()
         except AttributeError:
