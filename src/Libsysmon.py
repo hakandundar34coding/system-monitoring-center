@@ -4739,6 +4739,7 @@ def get_services_information():
         load_state = _tr(systemctl_show_command_lines_split.split("LoadState=", 1)[1].split("\n", 1)[0].capitalize())
         # Get service unit file state
         unit_file_state = _tr(systemctl_show_command_lines_split.split("UnitFileState=", 1)[1].split("\n", 1)[0].capitalize())
+        # Unit file states of some services are get incorrectly if unit file state is "".
         if "Project-Id-Version:" in unit_file_state:
             unit_file_state = "-"
         print(unit_file_state)
