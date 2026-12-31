@@ -1,6 +1,6 @@
 app-id: io.github.hakandundar34coding.system-monitoring-center
 runtime: org.gnome.Platform
-runtime-version: '51'
+runtime-version: '50'
 sdk: org.gnome.Sdk
 command: system-monitoring-center
 
@@ -56,5 +56,5 @@ modules:
     sources:
       - type: git
         url: https://github.com/hakandundar34coding/system-monitoring-center.git
-        commit: 33f09a2d26982846fb947cb44f3ea25aea0fbeee
+        commit: 45e32052db93789d39129c3ca2dd02431e0d2e02
 
