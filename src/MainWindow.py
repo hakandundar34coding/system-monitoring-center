@@ -587,7 +587,7 @@ class MainWindow():
         web_page_label.grid(row=4, column=0, sticky="ns", padx=0, pady=0)
 
         # Label (copyright)
-        copyright_label = Common.static_information_label(frame, "© 2026 Hakan Dündar")
+        copyright_label = Common.static_information_label(frame, "© 2027 Hakan Dündar")
         copyright_label.grid(row=5, column=0, sticky="ns", padx=0, pady=4)
 
         # Label (translators)
