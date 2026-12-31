@@ -101,7 +101,7 @@ class Users:
 
     def get_selection(self, event):
 
-        self.selected_row_id = self.treeview.identify_row(event.y);print(self.selected_row_id)
+        self.selected_row_id = self.treeview.identify_row(event.y)
         # Get right clicked row id.
         if self.selected_row_id:
             # Select the row visually if right clicked on a row.
@@ -119,6 +119,10 @@ class Users:
         # Show menu if treeview header is right clicked.
         self.treeview_header_press_event(event)
 
+        # Return if treeview header is clicked.
+        region = self.treeview.identify_region(event.x, event.y)
+        if region == "heading":
+            return
 
         self.get_selection(event)
         # Set properties again. It is reset after menu item added or removed. Also they are not displayed in some cases.
