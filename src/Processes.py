@@ -467,6 +467,9 @@ class Processes:
 
     def on_right_click(self, event):
 
+        # Show menu if treeview header is right clicked.
+        self.treeview_header_press_event(event)
+
         clicked_row = self.treeview.identify_row(event.y)
 
         # Set properties again. It is reset after menu item added or removed. Also they are not displayed in some cases.
@@ -665,6 +668,237 @@ class Processes:
                     return
 
             self.priority_custom_value_window.set_visible(False)
+
+
+    def treeview_header_press_event(self, event):
+
+        treeview = event.widget
+        region = treeview.identify_region(event.x, event.y)
+        if region == "heading":
+            self.treeview_header_right_click_menu_gui(event)
+        else:
+            return
+
+
+    def treeview_header_right_click_menu_gui(self, event):
+
+        self.processes_rc_name_var = tk.IntVar()
+        self.processes_rc_pid_var = tk.IntVar()
+        self.processes_rc_user_var = tk.IntVar()
+        self.processes_rc_status_var = tk.IntVar()
+        self.processes_rc_cpu_var = tk.IntVar()
+        self.processes_rc_memory_var = tk.IntVar()
+        self.processes_rc_memory_rss_var = tk.IntVar()
+        self.processes_rc_memory_vms_var = tk.IntVar()
+        self.processes_rc_memory_shared_var = tk.IntVar()
+        self.processes_rc_read_data_var = tk.IntVar()
+        self.processes_rc_written_data_var = tk.IntVar()
+        self.processes_rc_read_speed_var = tk.IntVar()
+        self.processes_rc_write_speed_var = tk.IntVar()
+        self.processes_rc_nice_var = tk.IntVar()
+        self.processes_rc_threads_var = tk.IntVar()
+        self.processes_rc_ppid_var = tk.IntVar()
+        self.processes_rc_uid_var = tk.IntVar()
+        self.processes_rc_gid_var = tk.IntVar()
+        self.processes_rc_start_time_var = tk.IntVar()
+        self.processes_rc_command_line_var = tk.IntVar()
+        self.processes_rc_cpu_time_var = tk.IntVar()
+        self.processes_rc_cpu_recursive_var = tk.IntVar()
+        self.processes_rc_memory_rss_recursive_var = tk.IntVar()
+        self.processes_rc_memory_recursive_var = tk.IntVar()
+
+        if "name" in Config.processes_columns_shown:
+            self.processes_rc_name_var.set(1)
+        else:
+            self.processes_rc_name_var.set(0)
+        if "pid" in Config.processes_columns_shown:
+            self.processes_rc_pid_var.set(1)
+        else:
+            self.processes_rc_pid_var.set(0)
+        if "username" in Config.processes_columns_shown:
+            self.processes_rc_user_var.set(1)
+        else:
+            self.processes_rc_user_var.set(0)
+        if "status" in Config.processes_columns_shown:
+            self.processes_rc_status_var.set(1)
+        else:
+            self.processes_rc_status_var.set(0)
+        if "cpu_usage" in Config.processes_columns_shown:
+            self.processes_rc_cpu_var.set(1)
+        else:
+            self.processes_rc_cpu_var.set(0)
+        if "memory" in Config.processes_columns_shown:
+            self.processes_rc_memory_var.set(1)
+        else:
+            self.processes_rc_memory_var.set(0)
+        if "memory_rss" in Config.processes_columns_shown:
+            self.processes_rc_memory_rss_var.set(1)
+        else:
+            self.processes_rc_memory_rss_var.set(0)
+        if "memory_vms" in Config.processes_columns_shown:
+            self.processes_rc_memory_vms_var.set(1)
+        else:
+            self.processes_rc_memory_vms_var.set(0)
+        if "memory_shared" in Config.processes_columns_shown:
+            self.processes_rc_memory_shared_var.set(1)
+        else:
+            self.processes_rc_memory_shared_var.set(0)
+        if "read_data" in Config.processes_columns_shown:
+            self.processes_rc_read_data_var.set(1)
+        else:
+            self.processes_rc_read_data_var.set(0)
+        if "written_data" in Config.processes_columns_shown:
+            self.processes_rc_written_data_var.set(1)
+        else:
+            self.processes_rc_written_data_var.set(0)
+        if "read_speed" in Config.processes_columns_shown:
+            self.processes_rc_read_speed_var.set(1)
+        else:
+            self.processes_rc_read_speed_var.set(0)
+        if "write_speed" in Config.processes_columns_shown:
+            self.processes_rc_write_speed_var.set(1)
+        else:
+            self.processes_rc_write_speed_var.set(0)
+        if "nice" in Config.processes_columns_shown:
+            self.processes_rc_nice_var.set(1)
+        else:
+            self.processes_rc_nice_var.set(0)
+        if "threads" in Config.processes_columns_shown:
+            self.processes_rc_threads_var.set(1)
+        else:
+            self.processes_rc_threads_var.set(0)
+        if "ppid" in Config.processes_columns_shown:
+            self.processes_rc_ppid_var.set(1)
+        else:
+            self.processes_rc_ppid_var.set(0)
+        if "uid" in Config.processes_columns_shown:
+            self.processes_rc_uid_var.set(1)
+        else:
+            self.processes_rc_uid_var.set(0)
+        if "gid" in Config.processes_columns_shown:
+            self.processes_rc_gid_var.set(1)
+        else:
+            self.processes_rc_gid_var.set(0)
+        if "start_time" in Config.processes_columns_shown:
+            self.processes_rc_start_time_var.set(1)
+        else:
+            self.processes_rc_start_time_var.set(0)
+        if "command_line" in Config.processes_columns_shown:
+            self.processes_rc_command_line_var.set(1)
+        else:
+            self.processes_rc_command_line_var.set(0)
+        if "cpu_time" in Config.processes_columns_shown:
+            self.processes_rc_cpu_time_var.set(1)
+        else:
+            self.processes_rc_cpu_time_var.set(0)
+        if "cpu_recursive" in Config.processes_columns_shown:
+            self.processes_rc_cpu_recursive_var.set(1)
+        else:
+            self.processes_rc_cpu_recursive_var.set(0)
+        if "memory_rss_recursive" in Config.processes_columns_shown:
+            self.processes_rc_memory_rss_recursive_var.set(1)
+        else:
+            self.processes_rc_memory_rss_recursive_var.set(0)
+        if "memory_recursive" in Config.processes_columns_shown:
+            self.processes_rc_memory_recursive_var.set(1)
+        else:
+            self.processes_rc_memory_recursive_var.set(0)
+
+        self.treeview_header_right_click_menu = tk.Menu(self.treeview, tearoff=False, bd=3, activebackground="gray")
+        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Name"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_name_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("PID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_pid_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("User"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_user_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Status"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_status_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("CPU"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_cpu_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_memory_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (RSS)"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_memory_rss_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (VMS)"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_memory_vms_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (Shared)"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_memory_shared_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Read Data"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_read_data_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Written Data"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_written_data_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Read Speed"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_read_speed_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Write Speed"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_write_speed_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Priority"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_nice_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Threads"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_threads_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("PPID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_ppid_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("UID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_uid_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("GID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_gid_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Start Time"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_start_time_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Command Line"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_command_line_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("CPU Time"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_cpu_time_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("CPU") + " - " + _tr("Recursive"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_cpu_recursive_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (RSS)") + " - " + _tr("Recursive"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_memory_rss_recursive_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory") + " - " + _tr("Recursive"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.processes_rc_memory_recursive_var, command=self.on_processes_rc_add_remove_checkbuttons_toggled)
+
+        """self.treeview_header_right_click_menu.entryconfigure(_tr("Name"), state=tk.DISABLED)
+        self.treeview_header_right_click_menu.entryconfigure(_tr("PID"), state=tk.DISABLED)"""
+
+        self.treeview_header_right_click_menu.post(event.x_root, event.y_root)
+
+        self.right_click_menu.bind("<FocusOut>", self.treeview_header_right_click_menu_close)
+        # Treeview "FocusOut" signal may not close right click menu if certain areas of the GUI is clicked. The following signal is used for fixing this issue.
+        self.treeview.winfo_toplevel().bind("<Button-1>", self.treeview_header_right_click_menu_close)
+
+
+    def treeview_header_right_click_menu_close(self, event):
+        """
+        Close right click menu if clicked another part of the GUI.
+        """
+
+        self.treeview_header_right_click_menu.unpost()
+
+
+    def on_processes_rc_add_remove_checkbuttons_toggled(self):
+
+        Config.processes_columns_shown = []
+        if self.processes_rc_name_var.get() == 1:
+            Config.processes_columns_shown.append("name")
+        if self.processes_rc_pid_var.get() == 1:
+            Config.processes_columns_shown.append("pid")
+        if self.processes_rc_user_var.get() == 1:
+            Config.processes_columns_shown.append("username")
+        if self.processes_rc_status_var.get() == 1:
+            Config.processes_columns_shown.append("status")
+        if self.processes_rc_cpu_var.get() == 1:
+            Config.processes_columns_shown.append("cpu_usage")
+        if self.processes_rc_memory_var.get() == 1:
+            Config.processes_columns_shown.append("memory")
+        if self.processes_rc_memory_rss_var.get() == 1:
+            Config.processes_columns_shown.append("memory_rss")
+        if self.processes_rc_memory_vms_var.get() == 1:
+            Config.processes_columns_shown.append("memory_vms")
+        if self.processes_rc_memory_shared_var.get() == 1:
+            Config.processes_columns_shown.append("memory_shared")
+        if self.processes_rc_read_data_var.get() == 1:
+            Config.processes_columns_shown.append("read_data")
+        if self.processes_rc_written_data_var.get() == 1:
+            Config.processes_columns_shown.append("written_data")
+        if self.processes_rc_read_speed_var.get() == 1:
+            Config.processes_columns_shown.append("read_speed")
+        if self.processes_rc_write_speed_var.get() == 1:
+            Config.processes_columns_shown.append("write_speed")
+        if self.processes_rc_nice_var.get() == 1:
+            Config.processes_columns_shown.append("nice")
+        if self.processes_rc_threads_var.get() == 1:
+            Config.processes_columns_shown.append("threads")
+        if self.processes_rc_ppid_var.get() == 1:
+            Config.processes_columns_shown.append("ppid")
+        if self.processes_rc_uid_var.get() == 1:
+            Config.processes_columns_shown.append("uid")
+        if self.processes_rc_gid_var.get() == 1:
+            Config.processes_columns_shown.append("gid")
+        if self.processes_rc_start_time_var.get() == 1:
+            Config.processes_columns_shown.append("start_time")
+        if self.processes_rc_command_line_var.get() == 1:
+            Config.processes_columns_shown.append("command_line")
+        if self.processes_rc_cpu_time_var.get() == 1:
+            Config.processes_columns_shown.append("cpu_time")
+        if self.processes_rc_cpu_recursive_var.get() == 1:
+            Config.processes_columns_shown.append("cpu_recursive")
+        if self.processes_rc_memory_rss_recursive_var.get() == 1:
+            Config.processes_columns_shown.append("memory_rss_recursive")
+        if self.processes_rc_memory_recursive_var.get() == 1:
+            Config.processes_columns_shown.append("memory_recursive")
 
 
     def initial_func(self):

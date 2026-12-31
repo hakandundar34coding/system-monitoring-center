@@ -101,18 +101,24 @@ class Users:
 
     def get_selection(self, event):
 
-        self.selected_row_id = self.treeview.identify_row(event.y)
+        self.selected_row_id = self.treeview.identify_row(event.y);print(self.selected_row_id)
         # Get right clicked row id.
         if self.selected_row_id:
             # Select the row visually if right clicked on a row.
             self.treeview.selection_set(self.selected_row_id)
             # Get data of the selected row.
             self.selected_row_name = self.treeview.item(self.selected_row_id, "text")
+        else:
+            self.selected_row_name = None
 
         return self.selected_row_name
 
 
     def on_right_click(self, event):
+
+        # Show menu if treeview header is right clicked.
+        self.treeview_header_press_event(event)
+
 
         self.get_selection(event)
         # Set properties again. It is reset after menu item added or removed. Also they are not displayed in some cases.
@@ -174,6 +180,130 @@ class Users:
             Config.users_row_sorting_column = sorter.get_primary_sort_column().get_id()
             Config.users_row_sorting_order = int(sorter.get_primary_sort_order())
             Config.config_save_func()
+
+
+    def treeview_header_press_event(self, event):
+
+        treeview = event.widget
+        region = treeview.identify_region(event.x, event.y)
+        if region == "heading":
+            self.treeview_header_right_click_menu_gui(event)
+        else:
+            return
+
+
+    def treeview_header_right_click_menu_gui(self, event):
+
+        self.users_rc_user_var = tk.IntVar()
+        self.users_rc_full_name_var = tk.IntVar()
+        self.users_rc_logged_in_var = tk.IntVar()
+        self.users_rc_uid_var = tk.IntVar()
+        self.users_rc_gid_var = tk.IntVar()
+        self.users_rc_processes_var = tk.IntVar()
+        self.users_rc_home_directory_var = tk.IntVar()
+        self.users_rc_group_var = tk.IntVar()
+        self.users_rc_terminal_var = tk.IntVar()
+        self.users_rc_start_time_var = tk.IntVar()
+        self.users_rc_cpu_var = tk.IntVar()
+
+        if "user_name" in Config.users_columns_shown:
+            self.users_rc_user_var.set(1)
+        else:
+            self.users_rc_user_var.set(0)
+        if "full_name" in Config.users_columns_shown:
+            self.users_rc_full_name_var.set(1)
+        else:
+            self.users_rc_full_name_var.set(0)
+        if "logged_in" in Config.users_columns_shown:
+            self.users_rc_logged_in_var.set(1)
+        else:
+            self.users_rc_logged_in_var.set(0)
+        if "uid" in Config.users_columns_shown:
+            self.users_rc_uid_var.set(1)
+        else:
+            self.users_rc_uid_var.set(0)
+        if "gid" in Config.users_columns_shown:
+            self.users_rc_gid_var.set(1)
+        else:
+            self.users_rc_gid_var.set(0)
+        if "process_count" in Config.users_columns_shown:
+            self.users_rc_processes_var.set(1)
+        else:
+            self.users_rc_processes_var.set(0)
+        if "home_directory" in Config.users_columns_shown:
+            self.users_rc_home_directory_var.set(1)
+        else:
+            self.users_rc_home_directory_var.set(0)
+        if "terminal" in Config.users_columns_shown:
+            self.users_rc_group_var.set(1)
+        else:
+            self.users_rc_group_var.set(0)
+        if "log_in_time" in Config.users_columns_shown:
+            self.users_rc_terminal_var.set(1)
+        else:
+            self.users_rc_terminal_var.set(0)
+        if "cpu_usage" in Config.users_columns_shown:
+            self.users_rc_start_time_var.set(1)
+        else:
+            self.users_rc_start_time_var.set(0)
+        if "cpu_usage" in Config.users_columns_shown:
+            self.users_rc_cpu_var.set(1)
+        else:
+            self.users_rc_cpu_var.set(0)
+
+        self.treeview_header_right_click_menu = tk.Menu(self.treeview, tearoff=False, bd=3, activebackground="gray")
+        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("User"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_user_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Full Name"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_full_name_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Logged In"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_logged_in_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("UID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_uid_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("GID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_gid_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Processes"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_processes_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Home Directory"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_home_directory_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Group"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_group_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Terminal"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_terminal_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Start Time"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_start_time_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("CPU"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_cpu_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+
+        self.treeview_header_right_click_menu.post(event.x_root, event.y_root)
+
+        self.right_click_menu.bind("<FocusOut>", self.treeview_header_right_click_menu_close)
+        # Treeview "FocusOut" signal may not close right click menu if certain areas of the GUI is clicked. The following signal is used for fixing this issue.
+        self.treeview.winfo_toplevel().bind("<Button-1>", self.treeview_header_right_click_menu_close)
+
+
+    def treeview_header_right_click_menu_close(self, event):
+        """
+        Close right click menu if clicked another part of the GUI.
+        """
+
+        self.treeview_header_right_click_menu.unpost()
+
+
+    def on_users_rc_add_remove_checkbuttons_toggled(self):
+
+        Config.users_columns_shown = []
+        if self.users_rc_user_var.get() == 1:
+            Config.users_columns_shown.append("user_name")
+        if self.users_rc_full_name_var.get() == 1:
+            Config.users_columns_shown.append("full_name")
+        if self.users_rc_logged_in_var.get() == 1:
+            Config.users_columns_shown.append("logged_in")
+        if self.users_rc_uid_var.get() == 1:
+            Config.users_columns_shown.append("uid")
+        if self.users_rc_gid_var.get() == 1:
+            Config.users_columns_shown.append("gid")
+        if self.users_rc_processes_var.get() == 1:
+            Config.users_columns_shown.append("process_count")
+        if self.users_rc_home_directory_var.get() == 1:
+            Config.users_columns_shown.append("home_directory")
+        if self.users_rc_group_var.get() == 1:
+            Config.users_columns_shown.append("group_name")
+        if self.users_rc_terminal_var.get() == 1:
+            Config.users_columns_shown.append("terminal")
+        if self.users_rc_start_time_var.get() == 1:
+            Config.users_columns_shown.append("log_in_time")
+        if self.users_rc_cpu_var.get() == 1:
+            Config.users_columns_shown.append("cpu_usage")
 
 
     def initial_func(self):

@@ -129,6 +129,14 @@ class Services:
 
     def on_right_click(self, event):
 
+        # Show menu if treeview header is right clicked.
+        self.treeview_header_press_event(event)
+
+        # Return if treeview header is clicked.
+        region = self.treeview.identify_region(event.x, event.y)
+        if region == "heading":
+            return
+
         self.get_selection(event)
         # Set properties again. It is reset after menu item added or removed. Also they are not displayed in some cases.
         self.right_click_menu.config(bd=3, activebackground="gray", relief="raised")
@@ -308,6 +316,106 @@ class Services:
             self.selected_row_name = self.get_selection(event)
             from .ServicesDetails import ServicesDetails
             ServicesDetails.window_gui()
+
+
+    def treeview_header_press_event(self, event):
+
+        treeview = event.widget
+        region = treeview.identify_region(event.x, event.y)
+        if region == "heading":
+            self.treeview_header_right_click_menu_gui(event)
+        else:
+            return
+
+
+    def treeview_header_right_click_menu_gui(self, event):
+
+        self.services_rc_name_var = tk.IntVar()
+        self.services_rc_status_var = tk.IntVar()
+        self.services_rc_main_pid_var = tk.IntVar()
+        self.services_rc_active_state_var = tk.IntVar()
+        self.services_rc_load_state_var = tk.IntVar()
+        self.rc_sub_state_var = tk.IntVar()
+        self.rc_memory_rss_var = tk.IntVar()
+        self.rc_description_var = tk.IntVar()
+
+        if "service_name" in Config.services_columns_shown:
+            self.services_rc_name_var.set(1)
+        else:
+            self.services_rc_name_var.set(0)
+        if "unit_file_state" in Config.services_columns_shown:
+            self.services_rc_status_var.set(1)
+        else:
+            self.services_rc_status_var.set(0)
+        if "main_pid" in Config.services_columns_shown:
+            self.services_rc_main_pid_var.set(1)
+        else:
+            self.services_rc_main_pid_var.set(0)
+        if "active_state" in Config.services_columns_shown:
+            self.services_rc_active_state_var.set(1)
+        else:
+            self.services_rc_active_state_var.set(0)
+        if "load_state" in Config.services_columns_shown:
+            self.services_rc_load_state_var.set(1)
+        else:
+            self.services_rc_load_state_var.set(0)
+        if "sub_state" in Config.services_columns_shown:
+            self.rc_sub_state_var.set(1)
+        else:
+            self.rc_sub_state_var.set(0)
+        if "memory_current" in Config.services_columns_shown:
+            self.rc_memory_rss_var.set(1)
+        else:
+            self.rc_memory_rss_var.set(0)
+        if "description" in Config.services_columns_shown:
+            self.rc_description_var.set(1)
+        else:
+            self.rc_description_var.set(0)
+
+        self.treeview_header_right_click_menu = tk.Menu(self.treeview, tearoff=False, bd=3, activebackground="gray")
+        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Name"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.services_rc_name_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Status"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.services_rc_status_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Main PID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.services_rc_main_pid_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Active State"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.services_rc_active_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Load State"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.services_rc_load_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Sub State"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.rc_sub_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (RSS)"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.rc_memory_rss_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Description"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.rc_description_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+
+        self.treeview_header_right_click_menu.post(event.x_root, event.y_root)
+
+        self.right_click_menu.bind("<FocusOut>", self.treeview_header_right_click_menu_close)
+        # Treeview "FocusOut" signal may not close right click menu if certain areas of the GUI is clicked. The following signal is used for fixing this issue.
+        self.treeview.winfo_toplevel().bind("<Button-1>", self.treeview_header_right_click_menu_close)
+
+
+    def treeview_header_right_click_menu_close(self, event):
+        """
+        Close right click menu if clicked another part of the GUI.
+        """
+
+        self.treeview_header_right_click_menu.unpost()
+
+
+    def on_services_rc_add_remove_checkbuttons_toggled(self):
+
+        Config.services_columns_shown = []
+        if self.services_rc_name_var.get() == 1:
+            Config.services_columns_shown.append("service_name")
+        if self.services_rc_status_var.get() == 1:
+            Config.services_columns_shown.append("unit_file_state")
+        if self.services_rc_main_pid_var.get() == 1:
+            Config.services_columns_shown.append("main_pid")
+        if self.services_rc_active_state_var.get() == 1:
+            Config.services_columns_shown.append("active_state")
+        if self.services_rc_load_state_var.get() == 1:
+            Config.services_columns_shown.append("load_state")
+        if self.rc_sub_state_var.get() == 1:
+            Config.services_columns_shown.append("sub_state")
+        if self.rc_memory_rss_var.get() == 1:
+            Config.services_columns_shown.append("memory_current")
+        if self.rc_description_var.get() == 1:
+            Config.services_columns_shown.append("description")
 
 
     def initial_func(self):
