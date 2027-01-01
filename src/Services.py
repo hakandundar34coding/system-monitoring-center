@@ -384,20 +384,21 @@ class Services:
         else:
             self.rc_description_var.set(0)
 
+        # Make tick mark visible for all themes.
         if Config.theme == "light":
-            menu_background_color = "#919191"
+            menu_select_color = "black"
         if Config.theme == "dark":
-            menu_background_color = "#505050"
+            menu_select_color = "white"
 
         self.treeview_header_right_click_menu = tk.Menu(self.treeview, tearoff=False, bd=3, activebackground="gray")
-        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Name"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.services_rc_name_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Status"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.services_rc_status_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Main PID"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.services_rc_main_pid_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Active State"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.services_rc_active_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Load State"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.services_rc_load_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Sub State"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.rc_sub_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (RSS)"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.rc_memory_rss_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Description"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.rc_description_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Name"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.services_rc_name_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Status"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.services_rc_status_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Main PID"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.services_rc_main_pid_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Active State"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.services_rc_active_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Load State"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.services_rc_load_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Sub State"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.rc_sub_state_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Memory (RSS)"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.rc_memory_rss_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Description"), activebackground="gray", selectcolor=menu_select_color, onvalue=1, offvalue=0, variable=self.rc_description_var, command=self.on_services_rc_add_remove_checkbuttons_toggled)
 
         self.treeview_header_right_click_menu.post(event.x_root, event.y_root)
 
