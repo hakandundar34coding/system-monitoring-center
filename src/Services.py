@@ -412,6 +412,7 @@ class Services:
         """
 
         self.treeview_header_right_click_menu.unpost()
+        self.right_click_menu.unpost()
 
 
     def on_services_rc_add_remove_checkbuttons_toggled(self):
