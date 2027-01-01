@@ -625,7 +625,7 @@ def get_processes_information(process_list=[], processes_of_user="all", hide_ker
             break
 
         ppid = int(stat_file_split[-49])
-        status = _tr(process_status_dict[stat_file_split[-50]])
+        status = process_status_dict[stat_file_split[-50]]
         # Get process CPU time in user mode (utime + stime)
         cpu_time_user = int(stat_file_split[-39])
         cpu_time_kernel = int(stat_file_split[-38])
@@ -4736,18 +4736,18 @@ def get_services_information():
         id_name = systemctl_show_command_lines_split.split("Id=", 1)[1].split("\n", 1)[0].capitalize()
         # Get service "loaded/not loaded" status
         load_state = "-"
-        load_state = _tr(systemctl_show_command_lines_split.split("LoadState=", 1)[1].split("\n", 1)[0].capitalize())
+        load_state = systemctl_show_command_lines_split.split("LoadState=", 1)[1].split("\n", 1)[0].capitalize()
         # Get service unit file state
-        unit_file_state = _tr(systemctl_show_command_lines_split.split("UnitFileState=", 1)[1].split("\n", 1)[0].capitalize())
+        unit_file_state = systemctl_show_command_lines_split.split("UnitFileState=", 1)[1].split("\n", 1)[0].capitalize()
         # Unit file states of some services are get incorrectly if unit file state is "".
         if "Project-Id-Version:" in unit_file_state:
             unit_file_state = "-"
         # Get service main PID
         main_pid = int(systemctl_show_command_lines_split.split("MainPID=", 1)[1].split("\n", 1)[0].capitalize())
         # Get service active state
-        active_state = _tr(systemctl_show_command_lines_split.split("ActiveState=", 1)[1].split("\n", 1)[0].capitalize())
+        active_state = systemctl_show_command_lines_split.split("ActiveState=", 1)[1].split("\n", 1)[0].capitalize()
         # Get service substate
-        sub_state = _tr(systemctl_show_command_lines_split.split("SubState=", 1)[1].split("\n", 1)[0].capitalize())
+        sub_state = systemctl_show_command_lines_split.split("SubState=", 1)[1].split("\n", 1)[0].capitalize()
         # Get service current memory
         memory_current = systemctl_show_command_lines_split.split("MemoryCurrent=", 1)[1].split("\n", 1)[0].capitalize()
         # "-1" value is used as "memory_current" value if memory value is get as "[not set]".
@@ -4815,7 +4815,7 @@ def get_service_detailed_information(service_name):
 
     for line in systemctl_show_lines:
         if "Type=" in line:
-            service_type = _tr(line.split("=", 1)[1].capitalize())
+            service_type = line.split("=", 1)[1].capitalize()
             # Skip to next loop if searched line ("Type=") is found in order to avoid redundant line search.
             continue
         if "MainPID=" in line:
@@ -4874,22 +4874,22 @@ def get_service_detailed_information(service_name):
             description = line.split("=", 1)[1]
             continue
         if "ActiveState=" in line:
-            active_state = _tr(line.split("=", 1)[1].capitalize())
+            active_state = line.split("=", 1)[1].capitalize()
             continue
         if "LoadState=" in line:
-            load_state = _tr(line.split("=", 1)[1].capitalize())
+            load_state = line.split("=", 1)[1].capitalize()
             continue
         if "SubState=" in line:
-            sub_state = _tr(line.split("=", 1)[1].capitalize())
+            sub_state = line.split("=", 1)[1].capitalize()
             continue
         if "FragmentPath=" in line:
             fragment_path = line.split("=", 1)[1]
             continue
         if "UnitFileState=" in line:
-            unit_file_state = _tr(line.split("=", 1)[1].capitalize())
+            unit_file_state = line.split("=", 1)[1].capitalize()
             continue
         if "UnitFilePreset=" in line:
-            unit_file_preset = _tr(line.split("=", 1)[1].capitalize())
+            unit_file_preset = line.split("=", 1)[1].capitalize()
             continue
 
     # Add service data to a dictionary

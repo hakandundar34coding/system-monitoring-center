@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:25+0300\n"
-"PO-Revision-Date: 2026-12-24 09:15+0300\n"
+"POT-Creation-Date: 2027-01-01 09:20+0300\n"
+"PO-Revision-Date: 2027-01-01 09:22+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: tr_TR\n"
@@ -54,12 +54,12 @@ msgid "Search..."
 msgstr "Ara..."
 
 #: src/Cpu.py:53 src/MainWindow.py:182 src/MainWindow.py:300
-#: src/Processes.py:679 src/Processes.py:697 src/ProcessesDetails.py:52
-#: src/ProcessesDetails.py:139 src/ProcessesDetails.py:265
-#: src/SettingsWindow.py:64 src/SettingsWindow.py:1170
-#: src/SettingsWindow.py:1241 src/SettingsWindow.py:1326
-#: src/SettingsWindow.py:1603 src/Summary.py:956 src/System.py:77
-#: src/Users.py:194 src/UsersDetails.py:150
+#: src/Processes.py:824 src/Processes.py:841 src/Processes.py:925
+#: src/Processes.py:943 src/ProcessesDetails.py:52 src/ProcessesDetails.py:139
+#: src/ProcessesDetails.py:265 src/SettingsWindow.py:64
+#: src/SettingsWindow.py:1170 src/SettingsWindow.py:1241
+#: src/SettingsWindow.py:1326 src/SettingsWindow.py:1603 src/Summary.py:956
+#: src/System.py:77 src/Users.py:281 src/Users.py:340 src/UsersDetails.py:150
 msgid "CPU"
 msgstr "MİB"
 
@@ -136,22 +136,22 @@ msgstr "MİB Kullanımı (Çekirdek Başına)"
 msgid "Disk"
 msgstr "Disk"
 
-#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:686
-#: src/ProcessesDetails.py:159 src/ProcessesDetails.py:451
+#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:831
+#: src/Processes.py:932 src/ProcessesDetails.py:159 src/ProcessesDetails.py:451
 #: src/ProcessesDetails.py:467 src/SettingsWindow.py:841
 #: src/SettingsWindow.py:1276 src/Summary.py:1205
 msgid "Read Speed"
 msgstr "Okuma Hızı"
 
-#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:687
-#: src/ProcessesDetails.py:169 src/ProcessesDetails.py:451
+#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:832
+#: src/Processes.py:933 src/ProcessesDetails.py:169 src/ProcessesDetails.py:451
 #: src/ProcessesDetails.py:477 src/SettingsWindow.py:846
 #: src/SettingsWindow.py:1281 src/Summary.py:1233
 msgid "Write Speed"
 msgstr "Yazma Hızı"
 
-#: src/Disk.py:114 src/Processes.py:684 src/ProcessesDetails.py:487
-#: src/SettingsWindow.py:1266
+#: src/Disk.py:114 src/Processes.py:829 src/Processes.py:930
+#: src/ProcessesDetails.py:487 src/SettingsWindow.py:1266
 msgid "Read Data"
 msgstr "Okunan Veri"
 
@@ -159,8 +159,8 @@ msgstr "Okunan Veri"
 msgid "Measured value since last system start"
 msgstr "Sistem başlangıcından sonra ölçülen değer"
 
-#: src/Disk.py:114 src/Processes.py:685 src/ProcessesDetails.py:497
-#: src/SettingsWindow.py:1271
+#: src/Disk.py:114 src/Processes.py:830 src/Processes.py:931
+#: src/ProcessesDetails.py:497 src/SettingsWindow.py:1271
 msgid "Written Data"
 msgstr "Yazılan Veri"
 
@@ -289,12 +289,12 @@ msgstr "Bağlı değil"
 
 #: src/Libsysmon.py:2489 src/Libsysmon.py:2651 src/Libsysmon.py:2699
 #: src/Libsysmon.py:2799 src/Libsysmon.py:2802 src/Libsysmon.py:4592
-#: src/Services.py:340
+#: src/Services.py:460
 msgid "Yes"
 msgstr "Evet"
 
 #: src/Libsysmon.py:2491 src/Libsysmon.py:2653 src/Libsysmon.py:2804
-#: src/Libsysmon.py:4594 src/Services.py:340
+#: src/Libsysmon.py:4594 src/Services.py:460
 msgid "No"
 msgstr "Hayır"
 
@@ -310,7 +310,7 @@ msgstr "Ethernet"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/Libsysmon.py:5080
+#: src/Libsysmon.py:5083
 msgid "Virtual Machine"
 msgstr "Sanal Makine"
 
@@ -360,17 +360,18 @@ msgid "Performance"
 msgstr "Performans"
 
 #: src/MainWindow.py:234 src/Processes.py:62 src/Processes.py:280
-#: src/Processes.py:951 src/SettingsWindow.py:84 src/SettingsWindow.py:1578
-#: src/Summary.py:1007 src/Users.py:189 src/UsersDetails.py:100
+#: src/Processes.py:1197 src/SettingsWindow.py:84 src/SettingsWindow.py:1578
+#: src/Summary.py:1007 src/Users.py:276 src/Users.py:335
+#: src/UsersDetails.py:100
 msgid "Processes"
 msgstr "İşlemler"
 
 #: src/MainWindow.py:238 src/SettingsWindow.py:88 src/Users.py:58
-#: src/Users.py:299
+#: src/Users.py:445
 msgid "Users"
 msgstr "Kullanıcılar"
 
-#: src/MainWindow.py:243 src/Services.py:62 src/Services.py:458
+#: src/MainWindow.py:243 src/Services.py:62 src/Services.py:578
 #: src/SettingsWindow.py:92
 msgid "Services"
 msgstr "Servisler"
@@ -385,8 +386,9 @@ msgstr "Sistem"
 msgid "Summary"
 msgstr "Özet"
 
-#: src/MainWindow.py:304 src/Memory.py:56 src/Processes.py:680
-#: src/Processes.py:699 src/ProcessesDetails.py:56 src/ProcessesDetails.py:371
+#: src/MainWindow.py:304 src/Memory.py:56 src/Processes.py:825
+#: src/Processes.py:843 src/Processes.py:926 src/Processes.py:945
+#: src/ProcessesDetails.py:56 src/ProcessesDetails.py:371
 #: src/SettingsWindow.py:68 src/SettingsWindow.py:765
 #: src/SettingsWindow.py:1179 src/SettingsWindow.py:1246
 #: src/SettingsWindow.py:1336 src/System.py:84
@@ -476,15 +478,15 @@ msgstr "Yuva Kimliği"
 msgid "This page is not reloaded automatically."
 msgstr "Bu sayfa otomatik güncellenmez."
 
-#: src/Memory.py:438 src/Memory.py:537 src/Processes.py:85 src/Processes.py:675
-#: src/ProcessesDetails.py:89 src/Services.py:318 src/ServicesDetails.py:60
+#: src/Memory.py:438 src/Memory.py:537 src/Processes.py:85 src/Processes.py:921
+#: src/ProcessesDetails.py:89 src/Services.py:438 src/ServicesDetails.py:60
 #: src/SettingsWindow.py:1219 src/SettingsWindow.py:1718 src/System.py:143
 #: src/System.py:169
 msgid "Name"
 msgstr "İsim"
 
-#: src/Memory.py:478 src/Memory.py:537 src/Processes.py:688
-#: src/ProcessesDetails.py:129 src/SettingsWindow.py:1286
+#: src/Memory.py:478 src/Memory.py:537 src/Processes.py:833
+#: src/Processes.py:934 src/ProcessesDetails.py:129 src/SettingsWindow.py:1286
 msgid "Priority"
 msgstr "Öncelik"
 
@@ -532,12 +534,12 @@ msgstr "Maks."
 msgid "All"
 msgstr "Tümü"
 
-#: src/Processes.py:86 src/Processes.py:695 src/ProcessesDetails.py:561
-#: src/SettingsWindow.py:1316
+#: src/Processes.py:86 src/Processes.py:839 src/Processes.py:941
+#: src/ProcessesDetails.py:561 src/SettingsWindow.py:1316
 msgid "Command Line"
 msgstr "Komut Satırı"
 
-#: src/Processes.py:87 src/Processes.py:676 src/ProcessesDetails.py:99
+#: src/Processes.py:87 src/Processes.py:922 src/ProcessesDetails.py:99
 #: src/ProcessesDetails.py:740 src/SettingsWindow.py:1225
 msgid "PID"
 msgstr "PID"
@@ -559,7 +561,7 @@ msgid "End Process Immediately"
 msgstr "İşlemi Hemen Sonlandır"
 
 #: src/Processes.py:127 src/Processes.py:191 src/Processes.py:224
-#: src/Processes.py:568 src/Processes.py:625
+#: src/Processes.py:583 src/Processes.py:640
 msgid "Change Priority"
 msgstr "Önceliği Değiştir"
 
@@ -583,7 +585,7 @@ msgstr "Bu işlemlerin önceliğini değiştir"
 msgid "Smaller value means higher process priority"
 msgstr "Daha küçük değer daha yüksek işlem önceliği anlamına gelir"
 
-#: src/Processes.py:221 src/Processes.py:317 src/Processes.py:620
+#: src/Processes.py:221 src/Processes.py:317 src/Processes.py:635
 msgid "Cancel"
 msgstr "İptal"
 
@@ -623,7 +625,7 @@ msgstr "Bu işlemleri sonlandırmak istiyor musunuz?"
 msgid "Do you want to end these processes immediately?"
 msgstr "Bu işlemleri hemen sonlandırmak istiyor musunuz?"
 
-#: src/Processes.py:586
+#: src/Processes.py:601
 msgid ""
 "Change priority of these process:\n"
 "(Smaller value means higher process priority)"
@@ -631,94 +633,104 @@ msgstr ""
 "Şu işlemlerin önceliğini değiştir:\n"
 "Daha küçük değer daha yüksek işlem önceliği anlamına gelir"
 
-#: src/Processes.py:677 src/ProcessesDetails.py:119 src/SettingsWindow.py:1231
-#: src/SettingsWindow.py:1552 src/Users.py:184 src/UsersDetails.py:50
+#: src/Processes.py:822 src/Processes.py:923 src/ProcessesDetails.py:119
+#: src/SettingsWindow.py:1231 src/SettingsWindow.py:1552 src/Users.py:330
+#: src/UsersDetails.py:50
 msgid "User"
 msgstr "Kullanıcı"
 
-#: src/Processes.py:678 src/ProcessesDetails.py:109 src/SettingsWindow.py:1236
-#: src/SettingsWindow.py:1724
+#: src/Processes.py:823 src/Processes.py:924 src/ProcessesDetails.py:109
+#: src/Services.py:389 src/SettingsWindow.py:1236 src/SettingsWindow.py:1724
 msgid "Status"
 msgstr "Durum"
 
-#: src/Processes.py:681 src/Processes.py:698 src/ProcessesDetails.py:149
-#: src/ProcessesDetails.py:381 src/Services.py:324 src/ServicesDetails.py:190
+#: src/Processes.py:826 src/Processes.py:842 src/Processes.py:927
+#: src/Processes.py:944 src/ProcessesDetails.py:149 src/ProcessesDetails.py:381
+#: src/Services.py:394 src/Services.py:444 src/ServicesDetails.py:190
 #: src/SettingsWindow.py:1251 src/SettingsWindow.py:1331
 #: src/SettingsWindow.py:1749
 msgid "Memory (RSS)"
 msgstr "Bellek (RSS)"
 
-#: src/Processes.py:682 src/ProcessesDetails.py:391 src/SettingsWindow.py:1256
+#: src/Processes.py:827 src/Processes.py:928 src/ProcessesDetails.py:391
+#: src/SettingsWindow.py:1256
 msgid "Memory (VMS)"
 msgstr "Bellek (VMS)"
 
-#: src/Processes.py:683 src/ProcessesDetails.py:401 src/SettingsWindow.py:1261
+#: src/Processes.py:828 src/Processes.py:929 src/ProcessesDetails.py:401
+#: src/SettingsWindow.py:1261
 msgid "Memory (Shared)"
 msgstr "Bellek (Paylaşılan)"
 
-#: src/Processes.py:689 src/ProcessesDetails.py:275 src/SettingsWindow.py:1291
+#: src/Processes.py:834 src/Processes.py:935 src/ProcessesDetails.py:275
+#: src/SettingsWindow.py:1291
 msgid "Threads"
 msgstr "İşlem Parçacıkları"
 
-#: src/Processes.py:690 src/ProcessesDetails.py:199 src/SettingsWindow.py:1296
+#: src/Processes.py:835 src/Processes.py:936 src/ProcessesDetails.py:199
+#: src/SettingsWindow.py:1296
 msgid "PPID"
 msgstr "PPID"
 
-#: src/Processes.py:691 src/ProcessesDetails.py:209 src/SettingsWindow.py:1301
-#: src/SettingsWindow.py:1568 src/Users.py:187 src/UsersDetails.py:80
+#: src/Processes.py:836 src/Processes.py:937 src/ProcessesDetails.py:209
+#: src/SettingsWindow.py:1301 src/SettingsWindow.py:1568 src/Users.py:274
+#: src/Users.py:333 src/UsersDetails.py:80
 msgid "UID"
 msgstr "UID"
 
-#: src/Processes.py:692 src/ProcessesDetails.py:219 src/SettingsWindow.py:1306
-#: src/SettingsWindow.py:1573 src/Users.py:188 src/UsersDetails.py:90
+#: src/Processes.py:837 src/Processes.py:938 src/ProcessesDetails.py:219
+#: src/SettingsWindow.py:1306 src/SettingsWindow.py:1573 src/Users.py:275
+#: src/Users.py:334 src/UsersDetails.py:90
 msgid "GID"
 msgstr "GID"
 
-#: src/Processes.py:693 src/ProcessesDetails.py:179 src/SettingsWindow.py:1311
-#: src/SettingsWindow.py:1598 src/Users.py:193 src/UsersDetails.py:140
+#: src/Processes.py:838 src/Processes.py:939 src/ProcessesDetails.py:179
+#: src/SettingsWindow.py:1311 src/SettingsWindow.py:1598 src/Users.py:280
+#: src/Users.py:339 src/UsersDetails.py:140
 msgid "Start Time"
 msgstr "Başlama Zamanı"
 
-#: src/Processes.py:694 src/ProcessesDetails.py:189 src/ProcessesDetails.py:541
-#: src/ServicesDetails.py:120
-msgid "Path"
-msgstr "Yol"
-
-#: src/Processes.py:696 src/SettingsWindow.py:1321
+#: src/Processes.py:840 src/Processes.py:942 src/SettingsWindow.py:1321
 msgid "CPU Time"
 msgstr "MİB Zamanı"
 
-#: src/Processes.py:697 src/Processes.py:698 src/Processes.py:699
+#: src/Processes.py:841 src/Processes.py:842 src/Processes.py:843
+#: src/Processes.py:943 src/Processes.py:944 src/Processes.py:945
 #: src/SettingsWindow.py:1326 src/SettingsWindow.py:1331
 #: src/SettingsWindow.py:1336
 msgid "Recursive"
 msgstr "Yinelemeli"
 
-#: src/Processes.py:707 src/Services.py:339
+#: src/Processes.py:940 src/ProcessesDetails.py:189 src/ProcessesDetails.py:541
+#: src/ServicesDetails.py:120
+msgid "Path"
+msgstr "Yol"
+
+#: src/Processes.py:953 src/Services.py:459
 msgid "Running"
 msgstr "Çalışıyor"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Sleeping"
 msgstr "Uykuda"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Waiting"
 msgstr "Bekliyor"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Idle"
 msgstr "Boşta"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Zombie"
 msgstr "Zombi"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Stopped"
 msgstr "Durmuş"
 
-#: src/Processes.py:707 src/Services.py:339
+#: src/Processes.py:953 src/Services.py:459
 msgid "Dead"
 msgstr "Sonlanmış"
 
@@ -786,107 +798,107 @@ msgstr "Şimdiki Değer"
 msgid "Critical"
 msgstr "Kritik"
 
-#: src/Services.py:47 src/Services.py:469
+#: src/Services.py:47 src/Services.py:589
 msgid ""
 "Note: This tab is not reloaded automatically. Manually reload for changes."
 msgstr ""
 "Not: Bu sekme otomatik güncellenmez. Değişiklikler için elle güncelleyiniz."
 
-#: src/Services.py:96 src/Services.py:202
+#: src/Services.py:96 src/Services.py:222
 msgid "Start"
 msgstr "Başlat"
 
-#: src/Services.py:97 src/Services.py:214
+#: src/Services.py:97 src/Services.py:234
 msgid "Stop"
 msgstr "Durdur"
 
-#: src/Services.py:98 src/Services.py:226
+#: src/Services.py:98 src/Services.py:246
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
-#: src/Services.py:99 src/Services.py:238
+#: src/Services.py:99 src/Services.py:258
 msgid "Reload"
 msgstr "Yeniden Yükle"
 
-#: src/Services.py:100 src/Services.py:250
+#: src/Services.py:100 src/Services.py:270
 msgid "Enable"
 msgstr "Etkinleştir"
 
-#: src/Services.py:101 src/Services.py:262
+#: src/Services.py:101 src/Services.py:282
 msgid "Disable"
 msgstr "Devre Dışı Bırak"
 
-#: src/Services.py:102 src/Services.py:274
+#: src/Services.py:102 src/Services.py:294
 msgid "Mask"
 msgstr "Gizle"
 
-#: src/Services.py:103 src/Services.py:286
+#: src/Services.py:103 src/Services.py:306
 msgid "Unmask"
 msgstr "Restore Et"
 
-#: src/Services.py:105 src/Services.py:193
+#: src/Services.py:105 src/Services.py:213
 msgid "Help"
 msgstr "Yardım"
 
-#: src/Services.py:170
+#: src/Services.py:190
 msgid "Information"
 msgstr "Bilgi"
 
-#: src/Services.py:206
+#: src/Services.py:226
 msgid "Starts a service."
 msgstr "Bir servisi başlatır."
 
-#: src/Services.py:206 src/Services.py:218
+#: src/Services.py:226 src/Services.py:238
 msgid "This action does not affect a service after system reboot."
 msgstr "Bu eylem bir servisi sistem yeniden başladıktan sonra etkilemez."
 
-#: src/Services.py:218
+#: src/Services.py:238
 msgid "Stops a service."
 msgstr "Bir servisi durdurur."
 
-#: src/Services.py:230
+#: src/Services.py:250
 msgid "Restarts a service."
 msgstr "Bir servisi yeniden başlatır."
 
-#: src/Services.py:242
+#: src/Services.py:262
 msgid "Reloads a service."
 msgstr "Bir servisi yeniden yükler."
 
-#: src/Services.py:242
+#: src/Services.py:262
 msgid "This action is not available for all services."
 msgstr "Bu eylem tüm servisler için kullanılabilir değil."
 
-#: src/Services.py:242 src/Services.py:266
+#: src/Services.py:262 src/Services.py:286
 msgid "This action does not affect running process of a service."
 msgstr "Bu eylem bir servisin çalışan işlemini etkilemez."
 
-#: src/Services.py:254
+#: src/Services.py:274
 msgid "Enables a service."
 msgstr "Bir servisi etkinleştirir."
 
-#: src/Services.py:254 src/Services.py:266
+#: src/Services.py:274 src/Services.py:286
 msgid "This action affects a service after system reboot."
 msgstr "Bu eylem bir servisi sistem yeniden başladıktan sonra etkiler."
 
-#: src/Services.py:266
+#: src/Services.py:286
 msgid "Disables a service."
 msgstr "Bir servisi devre dışı bırakır."
 
-#: src/Services.py:278
+#: src/Services.py:298
 msgid "Disables a service completely."
 msgstr "Bir servisi tamamen devre dışı bırakır."
 
-#: src/Services.py:278
+#: src/Services.py:298
 msgid "A masked service can not be started, restarted, reloaded or enabled."
 msgstr ""
 "Gizlenmiş bir servis başlatılamaz, yeniden başlatılamaz, yeniden yüklenemez "
 "ya da etkinleştirilemez."
 
-#: src/Services.py:290
+#: src/Services.py:310
 msgid "Unmasks a service."
 msgstr "Bir servisi restore eder."
 
-#: src/Services.py:290
+#: src/Services.py:310
 msgid ""
 "A service can be started, restarted, reloaded (if it is available) or "
 "enabled after unmasking."
@@ -894,83 +906,91 @@ msgstr ""
 "Bir servis restore edildikten sonra başlatılabilir, yeniden başlatılabilir, "
 "yeniden yüklenebilir (kullanılabilir ise) ya da etkinleştirilebilir."
 
-#: src/Services.py:319
-msgid "State"
-msgstr "Durum"
-
-#: src/Services.py:320 src/ServicesDetails.py:150 src/SettingsWindow.py:1729
+#: src/Services.py:390 src/Services.py:440 src/ServicesDetails.py:150
+#: src/SettingsWindow.py:1729
 msgid "Main PID"
 msgstr "Ana PID"
 
-#: src/Services.py:321 src/ServicesDetails.py:100 src/SettingsWindow.py:1734
+#: src/Services.py:391 src/Services.py:441 src/ServicesDetails.py:100
+#: src/SettingsWindow.py:1734
 msgid "Active State"
 msgstr "Aktiflik Durumu"
 
-#: src/Services.py:322 src/ServicesDetails.py:90 src/SettingsWindow.py:1739
+#: src/Services.py:392 src/Services.py:442 src/ServicesDetails.py:90
+#: src/SettingsWindow.py:1739
 msgid "Load State"
 msgstr "Yüklenme Durumu"
 
-#: src/Services.py:323 src/ServicesDetails.py:110
-msgid "Sub-State"
+#: src/Services.py:393 src/SettingsWindow.py:1744
+msgid "Sub State"
 msgstr "Alt Durum"
 
-#: src/Services.py:325 src/ServicesDetails.py:70 src/SettingsWindow.py:1754
+#: src/Services.py:395 src/Services.py:445 src/ServicesDetails.py:70
+#: src/SettingsWindow.py:1754
 msgid "Description"
 msgstr "Açıklama"
 
-#: src/Services.py:339
+#: src/Services.py:439
+msgid "State"
+msgstr "Durum"
+
+#: src/Services.py:443 src/ServicesDetails.py:110
+msgid "Sub-State"
+msgstr "Alt Durum"
+
+#: src/Services.py:459
 msgid "Enabled"
 msgstr "Etkin"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Disabled"
 msgstr "Devre Dışı"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Masked"
 msgstr "Gizli"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Unmasked"
 msgstr "Gizli değil (Restore edilmiş)"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Static"
 msgstr "Statik"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Generated"
 msgstr "Oluşturulmuş"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Enabled-runtime"
 msgstr "Etkin-çalışma zamanı"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Indirect"
 msgstr "Dolaylı"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Active"
 msgstr "Aktif"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Inactive"
 msgstr "İnaktif"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Loaded"
 msgstr "Yüklenmiş"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Exited"
 msgstr "Çıkmış"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Not-found"
 msgstr "Bulunamadı"
 
-#: src/Services.py:376
+#: src/Services.py:496
 msgid "Loading"
 msgstr "Yükleniyor"
 
@@ -1078,9 +1098,14 @@ msgstr "Pencere ölçülerini hatırla"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/SettingsWindow.py:222
+#: src/SettingsWindow.py:222 src/SettingsWindow.py:551
 msgid "Reset all settings of the application"
 msgstr "Uygulamanın tüm ayarlarını sıfırla"
+
+#: src/SettingsWindow.py:551
+msgid "Do you want to reset all settings to defaults?"
+msgstr ""
+"Uygulamanın tüm ayarlarını varsayılan ayarlara çevirmek istiyor musunuz?"
 
 #: src/SettingsWindow.py:610 src/SettingsWindow.py:661
 #: src/SettingsWindow.py:756 src/SettingsWindow.py:836
@@ -1184,29 +1209,30 @@ msgstr "İşlemleri ağaç olarak göster"
 msgid "Divide CPU usage by core count"
 msgstr "MİB kullanımını çekirdek sayısına böl"
 
-#: src/SettingsWindow.py:1558 src/Users.py:185 src/UsersDetails.py:60
+#: src/SettingsWindow.py:1558 src/Users.py:272 src/Users.py:331
+#: src/UsersDetails.py:60
 msgid "Full Name"
 msgstr "Tam Ad"
 
-#: src/SettingsWindow.py:1563 src/Users.py:186 src/UsersDetails.py:70
+#: src/SettingsWindow.py:1563 src/Users.py:273 src/Users.py:332
+#: src/UsersDetails.py:70
 msgid "Logged In"
 msgstr "Giriş Yapmış"
 
-#: src/SettingsWindow.py:1583 src/Users.py:190 src/UsersDetails.py:110
+#: src/SettingsWindow.py:1583 src/Users.py:277 src/Users.py:336
+#: src/UsersDetails.py:110
 msgid "Home Directory"
 msgstr "Ev Dizini"
 
-#: src/SettingsWindow.py:1588 src/Users.py:191 src/UsersDetails.py:120
+#: src/SettingsWindow.py:1588 src/Users.py:278 src/Users.py:337
+#: src/UsersDetails.py:120
 msgid "Group"
 msgstr "Grup"
 
-#: src/SettingsWindow.py:1593 src/Users.py:192 src/UsersDetails.py:130
+#: src/SettingsWindow.py:1593 src/Users.py:279 src/Users.py:338
+#: src/UsersDetails.py:130
 msgid "Terminal"
 msgstr "Uçbirim"
-
-#: src/SettingsWindow.py:1744
-msgid "Sub State"
-msgstr "Alt Durum"
 
 #: src/System.py:58 src/System.py:165
 msgid "Operating System (OS)"

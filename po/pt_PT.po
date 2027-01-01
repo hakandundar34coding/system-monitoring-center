@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: System Monitoring Center\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:17+0300\n"
-"PO-Revision-Date: 2026-12-21 19:12+0000\n"
+"POT-Creation-Date: 2027-01-01 09:20+0300\n"
+"PO-Revision-Date: 2027-01-01 09:28+0300\n"
 "Last-Translator: Ricardo Simões - xmcorporation.com "
 "<xmcorporation@gmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.6\n"
 
 #: data/io.github.hakandundar34coding.system-monitoring-center.desktop.in:2
 #: src/MainWindow.py:101 src/MainWindow.py:574
@@ -55,12 +55,12 @@ msgid "Search..."
 msgstr "Procurar..."
 
 #: src/Cpu.py:53 src/MainWindow.py:182 src/MainWindow.py:300
-#: src/Processes.py:679 src/Processes.py:697 src/ProcessesDetails.py:52
-#: src/ProcessesDetails.py:139 src/ProcessesDetails.py:265
-#: src/SettingsWindow.py:64 src/SettingsWindow.py:1170
-#: src/SettingsWindow.py:1241 src/SettingsWindow.py:1326
-#: src/SettingsWindow.py:1603 src/Summary.py:956 src/System.py:77
-#: src/Users.py:194 src/UsersDetails.py:150
+#: src/Processes.py:824 src/Processes.py:841 src/Processes.py:925
+#: src/Processes.py:943 src/ProcessesDetails.py:52 src/ProcessesDetails.py:139
+#: src/ProcessesDetails.py:265 src/SettingsWindow.py:64
+#: src/SettingsWindow.py:1170 src/SettingsWindow.py:1241
+#: src/SettingsWindow.py:1326 src/SettingsWindow.py:1603 src/Summary.py:956
+#: src/System.py:77 src/Users.py:281 src/Users.py:340 src/UsersDetails.py:150
 msgid "CPU"
 msgstr "CPU"
 
@@ -131,28 +131,28 @@ msgid "CPU Usage (Per Core)"
 msgstr "Utilização da CPU (por núcleo)"
 
 #: src/Disk.py:56 src/Disk.py:191 src/Disk.py:195 src/Disk.py:341
-#: src/Libsysmon.py:2217 src/MainWindow.py:198 src/MainWindow.py:308
+#: src/Libsysmon.py:2222 src/MainWindow.py:198 src/MainWindow.py:308
 #: src/ProcessesDetails.py:60 src/SettingsWindow.py:72
 #: src/SettingsWindow.py:889 src/SettingsWindow.py:1196
 msgid "Disk"
 msgstr "Disco"
 
-#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:686
-#: src/ProcessesDetails.py:159 src/ProcessesDetails.py:451
+#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:831
+#: src/Processes.py:932 src/ProcessesDetails.py:159 src/ProcessesDetails.py:451
 #: src/ProcessesDetails.py:467 src/SettingsWindow.py:841
 #: src/SettingsWindow.py:1276 src/Summary.py:1205
 msgid "Read Speed"
 msgstr "Velocidade de leitura"
 
-#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:687
-#: src/ProcessesDetails.py:169 src/ProcessesDetails.py:451
+#: src/Disk.py:79 src/Disk.py:109 src/MainWindow.py:200 src/Processes.py:832
+#: src/Processes.py:933 src/ProcessesDetails.py:169 src/ProcessesDetails.py:451
 #: src/ProcessesDetails.py:477 src/SettingsWindow.py:846
 #: src/SettingsWindow.py:1281 src/Summary.py:1233
 msgid "Write Speed"
 msgstr "Velocidade de escrita"
 
-#: src/Disk.py:114 src/Processes.py:684 src/ProcessesDetails.py:487
-#: src/SettingsWindow.py:1266
+#: src/Disk.py:114 src/Processes.py:829 src/Processes.py:930
+#: src/ProcessesDetails.py:487 src/SettingsWindow.py:1266
 msgid "Read Data"
 msgstr "Ler dados"
 
@@ -160,8 +160,8 @@ msgstr "Ler dados"
 msgid "Measured value since last system start"
 msgstr "Valor medido desde o último arranque do sistema"
 
-#: src/Disk.py:114 src/Processes.py:685 src/ProcessesDetails.py:497
-#: src/SettingsWindow.py:1271
+#: src/Disk.py:114 src/Processes.py:830 src/Processes.py:931
+#: src/ProcessesDetails.py:497 src/SettingsWindow.py:1271
 msgid "Written Data"
 msgstr "Dados escritos"
 
@@ -169,8 +169,8 @@ msgstr "Dados escritos"
 msgid "System Disk"
 msgstr "Disco do sistema"
 
-#: src/Disk.py:131 src/Disk.py:154 src/Disk.py:275 src/Libsysmon.py:2161
-#: src/Memory.py:111 src/Memory.py:154 src/Memory.py:164
+#: src/Disk.py:131 src/Disk.py:154 src/Disk.py:275 src/Memory.py:111
+#: src/Memory.py:154 src/Memory.py:164 src/Memory.py:468 src/Memory.py:537
 msgid "Used"
 msgstr "Utilizado"
 
@@ -178,9 +178,9 @@ msgstr "Utilizado"
 msgid "Free"
 msgstr "Livre"
 
-#: src/Disk.py:161 src/Disk.py:245 src/Disk.py:255 src/Libsysmon.py:2094
-#: src/Libsysmon.py:2114 src/Libsysmon.py:2160 src/Memory.py:121
-#: src/Memory.py:180 src/Memory.py:305
+#: src/Disk.py:161 src/Disk.py:245 src/Disk.py:255 src/Memory.py:121
+#: src/Memory.py:180 src/Memory.py:288 src/Memory.py:458 src/Memory.py:534
+#: src/Memory.py:537 src/Memory.py:544
 msgid "Capacity"
 msgstr "Capacidade"
 
@@ -193,8 +193,8 @@ msgstr "Detalhes"
 msgid "Parent Name"
 msgstr "Disco principal"
 
-#: src/Disk.py:225 src/Libsysmon.py:2095 src/Libsysmon.py:2115
-#: src/Libsysmon.py:2159 src/ServicesDetails.py:180
+#: src/Disk.py:225 src/Memory.py:298 src/Memory.py:448 src/Memory.py:534
+#: src/Memory.py:537 src/ServicesDetails.py:180
 msgid "Type"
 msgstr "Tipo"
 
@@ -267,91 +267,51 @@ msgstr "Velocidade de ligação"
 msgid "Connections"
 msgstr "Ligações"
 
-#: src/Libsysmon.py:1825 src/Libsysmon.py:2253 src/Libsysmon.py:2254
-#: src/Libsysmon.py:2280 src/Libsysmon.py:2282 src/Libsysmon.py:2554
-#: src/Libsysmon.py:2556 src/Libsysmon.py:2650 src/Libsysmon.py:2670
-#: src/Libsysmon.py:2894 src/Libsysmon.py:2896
+#: src/Libsysmon.py:1825 src/Libsysmon.py:2258 src/Libsysmon.py:2259
+#: src/Libsysmon.py:2285 src/Libsysmon.py:2287 src/Libsysmon.py:2559
+#: src/Libsysmon.py:2561 src/Libsysmon.py:2655 src/Libsysmon.py:2675
+#: src/Libsysmon.py:2899 src/Libsysmon.py:2901
 msgid "Unknown"
 msgstr "Desconhecida"
 
-#: src/Libsysmon.py:2053
-msgid "Maximum Capacity"
-msgstr "Capacidade máxima"
-
-#: src/Libsysmon.py:2054
-msgid "Number Of Devices"
-msgstr "Número de dispositivos"
-
-#: src/Libsysmon.py:2096 src/Libsysmon.py:2116
-msgid "Speed"
-msgstr "Velocidade"
-
-#: src/Libsysmon.py:2097 src/Libsysmon.py:2117
-msgid "Manufacturer"
-msgstr "Fabricante"
-
-#: src/Libsysmon.py:2098 src/Libsysmon.py:2118
-msgid "Form Factor"
-msgstr "Fator de forma"
-
-#: src/Libsysmon.py:2099 src/Libsysmon.py:2119
-msgid "Locator"
-msgstr "Localizador"
-
-#: src/Libsysmon.py:2100 src/Libsysmon.py:2120
-msgid "Bank Locator"
-msgstr "Localizador do banco"
-
-#: src/Libsysmon.py:2158 src/Processes.py:85 src/Processes.py:675
-#: src/ProcessesDetails.py:89 src/Services.py:318 src/ServicesDetails.py:60
-#: src/SettingsWindow.py:1219 src/SettingsWindow.py:1718 src/System.py:143
-#: src/System.py:169
-msgid "Name"
-msgstr "Nome"
-
-#: src/Libsysmon.py:2162 src/Processes.py:688 src/ProcessesDetails.py:129
-#: src/SettingsWindow.py:1286
-msgid "Priority"
-msgstr "Prioridade"
-
-#: src/Libsysmon.py:2204 src/Libsysmon.py:2219 src/Memory.py:297
+#: src/Libsysmon.py:2209 src/Libsysmon.py:2224 src/Memory.py:530
 msgid "Partition"
 msgstr "Partição"
 
-#: src/Libsysmon.py:2298 src/Memory.py:149 src/Performance.py:207
+#: src/Libsysmon.py:2303 src/Memory.py:149 src/Performance.py:207
 #: src/Summary.py:1034
 msgid "Swap"
 msgstr "Swap"
 
-#: src/Libsysmon.py:2389 src/Libsysmon.py:2390 src/Libsysmon.py:2391
-#: src/Libsysmon.py:2392 src/Libsysmon.py:2394
+#: src/Libsysmon.py:2394 src/Libsysmon.py:2395 src/Libsysmon.py:2396
+#: src/Libsysmon.py:2397 src/Libsysmon.py:2399
 msgid "Not mounted"
 msgstr "Não montado"
 
-#: src/Libsysmon.py:2484 src/Libsysmon.py:2646 src/Libsysmon.py:2694
-#: src/Libsysmon.py:2794 src/Libsysmon.py:2797 src/Libsysmon.py:4587
-#: src/Services.py:340 src/UsersDetails.py:248
+#: src/Libsysmon.py:2489 src/Libsysmon.py:2651 src/Libsysmon.py:2699
+#: src/Libsysmon.py:2799 src/Libsysmon.py:2802 src/Libsysmon.py:4592
+#: src/Services.py:460
 msgid "Yes"
 msgstr "Sim"
 
-#: src/Libsysmon.py:2486 src/Libsysmon.py:2648 src/Libsysmon.py:2799
-#: src/Libsysmon.py:4589 src/Services.py:340 src/UsersDetails.py:250
+#: src/Libsysmon.py:2491 src/Libsysmon.py:2653 src/Libsysmon.py:2804
+#: src/Libsysmon.py:4594 src/Services.py:460
 msgid "No"
 msgstr "Não"
 
-#: src/Libsysmon.py:2565
+#: src/Libsysmon.py:2570
 msgid "Virtual Network Interface"
 msgstr "Interface de rede virtual"
 
-#: src/Libsysmon.py:2576
+#: src/Libsysmon.py:2581
 msgid "Ethernet"
 msgstr "Ethernet"
 
-#: src/Libsysmon.py:2578
+#: src/Libsysmon.py:2583
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/Libsysmon.py:5075
+#: src/Libsysmon.py:5083
 msgid "Virtual Machine"
 msgstr "Máquina virtual"
 
@@ -376,7 +336,7 @@ msgid "About"
 msgstr "Acerca"
 
 #: src/MainWindow.py:186 src/MainWindow.py:972 src/Memory.py:106
-#: src/Memory.py:305 src/Performance.py:203 src/Performance.py:207
+#: src/Memory.py:544 src/Performance.py:203 src/Performance.py:207
 #: src/SettingsWindow.py:761 src/Summary.py:981 src/System.py:378
 msgid "RAM"
 msgstr "RAM"
@@ -401,17 +361,18 @@ msgid "Performance"
 msgstr "Desempenho"
 
 #: src/MainWindow.py:234 src/Processes.py:62 src/Processes.py:280
-#: src/Processes.py:951 src/SettingsWindow.py:84 src/SettingsWindow.py:1578
-#: src/Summary.py:1007 src/Users.py:189 src/UsersDetails.py:100
+#: src/Processes.py:1197 src/SettingsWindow.py:84 src/SettingsWindow.py:1578
+#: src/Summary.py:1007 src/Users.py:276 src/Users.py:335
+#: src/UsersDetails.py:100
 msgid "Processes"
 msgstr "Processos"
 
 #: src/MainWindow.py:238 src/SettingsWindow.py:88 src/Users.py:58
-#: src/Users.py:299
+#: src/Users.py:445
 msgid "Users"
 msgstr "Utilizadores"
 
-#: src/MainWindow.py:243 src/Services.py:62 src/Services.py:458
+#: src/MainWindow.py:243 src/Services.py:62 src/Services.py:578
 #: src/SettingsWindow.py:92
 msgid "Services"
 msgstr "Serviços"
@@ -426,8 +387,9 @@ msgstr "Sistema"
 msgid "Summary"
 msgstr "Resumo"
 
-#: src/MainWindow.py:304 src/Memory.py:56 src/Processes.py:680
-#: src/Processes.py:699 src/ProcessesDetails.py:56 src/ProcessesDetails.py:371
+#: src/MainWindow.py:304 src/Memory.py:56 src/Processes.py:825
+#: src/Processes.py:843 src/Processes.py:926 src/Processes.py:945
+#: src/ProcessesDetails.py:56 src/ProcessesDetails.py:371
 #: src/SettingsWindow.py:68 src/SettingsWindow.py:765
 #: src/SettingsWindow.py:1179 src/SettingsWindow.py:1246
 #: src/SettingsWindow.py:1336 src/System.py:84
@@ -462,7 +424,7 @@ msgstr ""
 "A seleção do núcleo da CPU afeta apenas as informações de frequência e "
 "memória cache."
 
-#: src/MainWindow.py:972 src/Memory.py:256 src/Memory.py:342
+#: src/MainWindow.py:972 src/Memory.py:384 src/Memory.py:581
 #: src/ProcessesDetails.py:421 src/System.py:378
 msgid "Swap Memory"
 msgstr "Memória Swap"
@@ -483,11 +445,60 @@ msgstr "Em cache"
 msgid "Hardware"
 msgstr "Hardware"
 
-#: src/Memory.py:232 src/Memory.py:303
+#: src/Memory.py:226 src/Memory.py:541
 msgid "Physical RAM"
 msgstr "RAM física"
 
-#: src/Memory.py:297 src/ProcessesDetails.py:64
+#: src/Memory.py:253 src/Memory.py:534
+msgid "Maximum Capacity"
+msgstr "Capacidade máxima"
+
+#: src/Memory.py:263 src/Memory.py:415 src/Memory.py:534
+msgid "Number Of Devices"
+msgstr "Número de dispositivos"
+
+#: src/Memory.py:308 src/Memory.py:535
+msgid "Speed"
+msgstr "Velocidade"
+
+#: src/Memory.py:318 src/Memory.py:535
+msgid "Manufacturer"
+msgstr "Fabricante"
+
+#: src/Memory.py:328 src/Memory.py:535
+msgid "Form Factor"
+msgstr "Fator de forma"
+
+#: src/Memory.py:338 src/Memory.py:535
+msgid "Locator"
+msgstr "Localizador"
+
+#: src/Memory.py:348 src/Memory.py:535
+msgid "Bank Locator"
+msgstr "Localizador do banco"
+
+#: src/Memory.py:391
+#, fuzzy
+#| msgid ""
+#| "Note: This tab is not reloaded automatically. Manually reload for changes."
+msgid "This page is not reloaded automatically."
+msgstr ""
+"Nota: este separador não é recarregado automaticamente. Recarregue "
+"manualmente para alterações."
+
+#: src/Memory.py:438 src/Memory.py:537 src/Processes.py:85 src/Processes.py:921
+#: src/ProcessesDetails.py:89 src/Services.py:438 src/ServicesDetails.py:60
+#: src/SettingsWindow.py:1219 src/SettingsWindow.py:1718 src/System.py:143
+#: src/System.py:169
+msgid "Name"
+msgstr "Nome"
+
+#: src/Memory.py:478 src/Memory.py:537 src/Processes.py:833
+#: src/Processes.py:934 src/ProcessesDetails.py:129 src/SettingsWindow.py:1286
+msgid "Priority"
+msgstr "Prioridade"
+
+#: src/Memory.py:530 src/ProcessesDetails.py:64
 msgid "File"
 msgstr "Ficheiro"
 
@@ -531,12 +542,12 @@ msgstr "Máx"
 msgid "All"
 msgstr "Tudo"
 
-#: src/Processes.py:86 src/Processes.py:695 src/ProcessesDetails.py:561
-#: src/SettingsWindow.py:1316
+#: src/Processes.py:86 src/Processes.py:839 src/Processes.py:941
+#: src/ProcessesDetails.py:561 src/SettingsWindow.py:1316
 msgid "Command Line"
 msgstr "Linha de comandos"
 
-#: src/Processes.py:87 src/Processes.py:676 src/ProcessesDetails.py:99
+#: src/Processes.py:87 src/Processes.py:922 src/ProcessesDetails.py:99
 #: src/ProcessesDetails.py:740 src/SettingsWindow.py:1225
 msgid "PID"
 msgstr "PID"
@@ -558,7 +569,7 @@ msgid "End Process Immediately"
 msgstr "Terminar processo imediatamente"
 
 #: src/Processes.py:127 src/Processes.py:191 src/Processes.py:224
-#: src/Processes.py:568 src/Processes.py:625
+#: src/Processes.py:583 src/Processes.py:640
 msgid "Change Priority"
 msgstr "Alterar prioridade"
 
@@ -583,7 +594,7 @@ msgid "Smaller value means higher process priority"
 msgstr ""
 "Um valor mais pequeno significa uma prioridade de processo mais elevada"
 
-#: src/Processes.py:221 src/Processes.py:317 src/Processes.py:620
+#: src/Processes.py:221 src/Processes.py:317 src/Processes.py:635
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -623,7 +634,7 @@ msgstr "Pretende terminar estes processos?"
 msgid "Do you want to end these processes immediately?"
 msgstr "Pretende terminar estes processos imediatamente?"
 
-#: src/Processes.py:586
+#: src/Processes.py:601
 msgid ""
 "Change priority of these process:\n"
 "(Smaller value means higher process priority)"
@@ -631,94 +642,104 @@ msgstr ""
 "Alterar a prioridade destes processos:\n"
 "(Um valor mais pequeno significa uma prioridade de processo mais elevada)"
 
-#: src/Processes.py:677 src/ProcessesDetails.py:119 src/SettingsWindow.py:1231
-#: src/SettingsWindow.py:1552 src/Users.py:184 src/UsersDetails.py:50
+#: src/Processes.py:822 src/Processes.py:923 src/ProcessesDetails.py:119
+#: src/SettingsWindow.py:1231 src/SettingsWindow.py:1552 src/Users.py:330
+#: src/UsersDetails.py:50
 msgid "User"
 msgstr "Utilizador"
 
-#: src/Processes.py:678 src/ProcessesDetails.py:109 src/SettingsWindow.py:1236
-#: src/SettingsWindow.py:1724
+#: src/Processes.py:823 src/Processes.py:924 src/ProcessesDetails.py:109
+#: src/Services.py:389 src/SettingsWindow.py:1236 src/SettingsWindow.py:1724
 msgid "Status"
 msgstr "Estado"
 
-#: src/Processes.py:681 src/Processes.py:698 src/ProcessesDetails.py:149
-#: src/ProcessesDetails.py:381 src/Services.py:324 src/ServicesDetails.py:190
+#: src/Processes.py:826 src/Processes.py:842 src/Processes.py:927
+#: src/Processes.py:944 src/ProcessesDetails.py:149 src/ProcessesDetails.py:381
+#: src/Services.py:394 src/Services.py:444 src/ServicesDetails.py:190
 #: src/SettingsWindow.py:1251 src/SettingsWindow.py:1331
 #: src/SettingsWindow.py:1749
 msgid "Memory (RSS)"
 msgstr "Memória (RSS)"
 
-#: src/Processes.py:682 src/ProcessesDetails.py:391 src/SettingsWindow.py:1256
+#: src/Processes.py:827 src/Processes.py:928 src/ProcessesDetails.py:391
+#: src/SettingsWindow.py:1256
 msgid "Memory (VMS)"
 msgstr "Memória (VMS)"
 
-#: src/Processes.py:683 src/ProcessesDetails.py:401 src/SettingsWindow.py:1261
+#: src/Processes.py:828 src/Processes.py:929 src/ProcessesDetails.py:401
+#: src/SettingsWindow.py:1261
 msgid "Memory (Shared)"
 msgstr "Memória (partilhada)"
 
-#: src/Processes.py:689 src/ProcessesDetails.py:275 src/SettingsWindow.py:1291
+#: src/Processes.py:834 src/Processes.py:935 src/ProcessesDetails.py:275
+#: src/SettingsWindow.py:1291
 msgid "Threads"
 msgstr "Threads"
 
-#: src/Processes.py:690 src/ProcessesDetails.py:199 src/SettingsWindow.py:1296
+#: src/Processes.py:835 src/Processes.py:936 src/ProcessesDetails.py:199
+#: src/SettingsWindow.py:1296
 msgid "PPID"
 msgstr "PPID"
 
-#: src/Processes.py:691 src/ProcessesDetails.py:209 src/SettingsWindow.py:1301
-#: src/SettingsWindow.py:1568 src/Users.py:187 src/UsersDetails.py:80
+#: src/Processes.py:836 src/Processes.py:937 src/ProcessesDetails.py:209
+#: src/SettingsWindow.py:1301 src/SettingsWindow.py:1568 src/Users.py:274
+#: src/Users.py:333 src/UsersDetails.py:80
 msgid "UID"
 msgstr "UID"
 
-#: src/Processes.py:692 src/ProcessesDetails.py:219 src/SettingsWindow.py:1306
-#: src/SettingsWindow.py:1573 src/Users.py:188 src/UsersDetails.py:90
+#: src/Processes.py:837 src/Processes.py:938 src/ProcessesDetails.py:219
+#: src/SettingsWindow.py:1306 src/SettingsWindow.py:1573 src/Users.py:275
+#: src/Users.py:334 src/UsersDetails.py:90
 msgid "GID"
 msgstr "GID"
 
-#: src/Processes.py:693 src/ProcessesDetails.py:179 src/SettingsWindow.py:1311
-#: src/SettingsWindow.py:1598 src/Users.py:193 src/UsersDetails.py:140
+#: src/Processes.py:838 src/Processes.py:939 src/ProcessesDetails.py:179
+#: src/SettingsWindow.py:1311 src/SettingsWindow.py:1598 src/Users.py:280
+#: src/Users.py:339 src/UsersDetails.py:140
 msgid "Start Time"
 msgstr "Hora de início"
 
-#: src/Processes.py:694 src/ProcessesDetails.py:189 src/ProcessesDetails.py:541
-#: src/ServicesDetails.py:120
-msgid "Path"
-msgstr "Caminho"
-
-#: src/Processes.py:696 src/SettingsWindow.py:1321
+#: src/Processes.py:840 src/Processes.py:942 src/SettingsWindow.py:1321
 msgid "CPU Time"
 msgstr "Tempo de CPU"
 
-#: src/Processes.py:697 src/Processes.py:698 src/Processes.py:699
+#: src/Processes.py:841 src/Processes.py:842 src/Processes.py:843
+#: src/Processes.py:943 src/Processes.py:944 src/Processes.py:945
 #: src/SettingsWindow.py:1326 src/SettingsWindow.py:1331
 #: src/SettingsWindow.py:1336
 msgid "Recursive"
 msgstr "Recursivo"
 
-#: src/Processes.py:707 src/Services.py:339
+#: src/Processes.py:940 src/ProcessesDetails.py:189 src/ProcessesDetails.py:541
+#: src/ServicesDetails.py:120
+msgid "Path"
+msgstr "Caminho"
+
+#: src/Processes.py:953 src/Services.py:459
 msgid "Running"
 msgstr "A executar"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Sleeping"
 msgstr "Em suspensão"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Waiting"
 msgstr "À espera"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Idle"
 msgstr "Inativo"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Zombie"
 msgstr "Zombie"
 
-#: src/Processes.py:707
+#: src/Processes.py:953
 msgid "Stopped"
 msgstr "Parado"
 
-#: src/Processes.py:707 src/Services.py:339
+#: src/Processes.py:953 src/Services.py:459
 msgid "Dead"
 msgstr "Morto"
 
@@ -786,108 +807,108 @@ msgstr "Valor atual"
 msgid "Critical"
 msgstr "Crítico"
 
-#: src/Services.py:47 src/Services.py:469
+#: src/Services.py:47 src/Services.py:589
 msgid ""
 "Note: This tab is not reloaded automatically. Manually reload for changes."
 msgstr ""
 "Nota: este separador não é recarregado automaticamente. Recarregue "
 "manualmente para alterações."
 
-#: src/Services.py:96 src/Services.py:202
+#: src/Services.py:96 src/Services.py:222
 msgid "Start"
 msgstr "Iniciar"
 
-#: src/Services.py:97 src/Services.py:214
+#: src/Services.py:97 src/Services.py:234
 msgid "Stop"
 msgstr "Parar"
 
-#: src/Services.py:98 src/Services.py:226
+#: src/Services.py:98 src/Services.py:246
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: src/Services.py:99 src/Services.py:238
+#: src/Services.py:99 src/Services.py:258
 msgid "Reload"
 msgstr "Recarregar"
 
-#: src/Services.py:100 src/Services.py:250
+#: src/Services.py:100 src/Services.py:270
 msgid "Enable"
 msgstr "Ativar"
 
-#: src/Services.py:101 src/Services.py:262
+#: src/Services.py:101 src/Services.py:282
 msgid "Disable"
 msgstr "Desativar"
 
-#: src/Services.py:102 src/Services.py:274
+#: src/Services.py:102 src/Services.py:294
 msgid "Mask"
 msgstr "Mascarar"
 
-#: src/Services.py:103 src/Services.py:286
+#: src/Services.py:103 src/Services.py:306
 msgid "Unmask"
 msgstr "Desmascarar"
 
-#: src/Services.py:105 src/Services.py:193
+#: src/Services.py:105 src/Services.py:213
 msgid "Help"
 msgstr "Ajuda"
 
-#: src/Services.py:170
+#: src/Services.py:190
 msgid "Information"
 msgstr "Informação"
 
-#: src/Services.py:206
+#: src/Services.py:226
 msgid "Starts a service."
 msgstr "Inicia um serviço."
 
-#: src/Services.py:206 src/Services.py:218
+#: src/Services.py:226 src/Services.py:238
 msgid "This action does not affect a service after system reboot."
 msgstr "Esta ação não afeta um serviço após o reinício do sistema."
 
-#: src/Services.py:218
+#: src/Services.py:238
 msgid "Stops a service."
 msgstr "Para um serviço."
 
-#: src/Services.py:230
+#: src/Services.py:250
 msgid "Restarts a service."
 msgstr "Reinicia um serviço."
 
-#: src/Services.py:242
+#: src/Services.py:262
 msgid "Reloads a service."
 msgstr "Recarrega um serviço."
 
-#: src/Services.py:242
+#: src/Services.py:262
 msgid "This action is not available for all services."
 msgstr "Esta ação não está disponível para todos os serviços."
 
-#: src/Services.py:242 src/Services.py:266
+#: src/Services.py:262 src/Services.py:286
 msgid "This action does not affect running process of a service."
 msgstr "Esta ação não afeta o processo em curso de um serviço."
 
-#: src/Services.py:254
+#: src/Services.py:274
 msgid "Enables a service."
 msgstr "Ativa um serviço."
 
-#: src/Services.py:254 src/Services.py:266
+#: src/Services.py:274 src/Services.py:286
 msgid "This action affects a service after system reboot."
 msgstr "Esta ação afeta um serviço após o reinício do sistema."
 
-#: src/Services.py:266
+#: src/Services.py:286
 msgid "Disables a service."
 msgstr "Desativa um serviço."
 
-#: src/Services.py:278
+#: src/Services.py:298
 msgid "Disables a service completely."
 msgstr "Desativa completamente um serviço."
 
-#: src/Services.py:278
+#: src/Services.py:298
 msgid "A masked service can not be started, restarted, reloaded or enabled."
 msgstr ""
 "Um serviço mascarado não pode ser iniciado, reiniciado, recarregado ou "
 "ativado."
 
-#: src/Services.py:290
+#: src/Services.py:310
 msgid "Unmasks a service."
 msgstr "Desmascara um serviço."
 
-#: src/Services.py:290
+#: src/Services.py:310
 msgid ""
 "A service can be started, restarted, reloaded (if it is available) or "
 "enabled after unmasking."
@@ -895,83 +916,91 @@ msgstr ""
 "Um serviço pode ser iniciado, reiniciado, recarregado (se estiver "
 "disponível) ou ativado após o desmascaramento."
 
-#: src/Services.py:319
-msgid "State"
-msgstr "Estado"
-
-#: src/Services.py:320 src/ServicesDetails.py:150 src/SettingsWindow.py:1729
+#: src/Services.py:390 src/Services.py:440 src/ServicesDetails.py:150
+#: src/SettingsWindow.py:1729
 msgid "Main PID"
 msgstr "PID principal"
 
-#: src/Services.py:321 src/ServicesDetails.py:100 src/SettingsWindow.py:1734
+#: src/Services.py:391 src/Services.py:441 src/ServicesDetails.py:100
+#: src/SettingsWindow.py:1734
 msgid "Active State"
 msgstr "Estado ativo"
 
-#: src/Services.py:322 src/ServicesDetails.py:90 src/SettingsWindow.py:1739
+#: src/Services.py:392 src/Services.py:442 src/ServicesDetails.py:90
+#: src/SettingsWindow.py:1739
 msgid "Load State"
 msgstr "Estado de carga"
 
-#: src/Services.py:323 src/ServicesDetails.py:110
-msgid "Sub-State"
+#: src/Services.py:393 src/SettingsWindow.py:1744
+msgid "Sub State"
 msgstr "Sub-estado"
 
-#: src/Services.py:325 src/ServicesDetails.py:70 src/SettingsWindow.py:1754
+#: src/Services.py:395 src/Services.py:445 src/ServicesDetails.py:70
+#: src/SettingsWindow.py:1754
 msgid "Description"
 msgstr "Descrição"
 
-#: src/Services.py:339
+#: src/Services.py:439
+msgid "State"
+msgstr "Estado"
+
+#: src/Services.py:443 src/ServicesDetails.py:110
+msgid "Sub-State"
+msgstr "Sub-estado"
+
+#: src/Services.py:459
 msgid "Enabled"
 msgstr "Ativado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Disabled"
 msgstr "Desativado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Masked"
 msgstr "Mascarado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Unmasked"
 msgstr "Desmascarado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Static"
 msgstr "Estático"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Generated"
 msgstr "Gerado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Enabled-runtime"
 msgstr "Tempo de execução ativado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Indirect"
 msgstr "Indireto"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Active"
 msgstr "Ativo"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Inactive"
 msgstr "Inativo"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Loaded"
 msgstr "Carregado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Exited"
 msgstr "Terminado"
 
-#: src/Services.py:339
+#: src/Services.py:459
 msgid "Not-found"
 msgstr "Não encontrado"
 
-#: src/Services.py:376
+#: src/Services.py:496
 msgid "Loading"
 msgstr "A carregar"
 
@@ -1079,9 +1108,13 @@ msgstr "Lembrar tamanho da janela"
 msgid "Reset"
 msgstr "Repor"
 
-#: src/SettingsWindow.py:222
+#: src/SettingsWindow.py:222 src/SettingsWindow.py:551
 msgid "Reset all settings of the application"
 msgstr "Repor todas as definições da aplicação"
+
+#: src/SettingsWindow.py:551
+msgid "Do you want to reset all settings to defaults?"
+msgstr ""
 
 #: src/SettingsWindow.py:610 src/SettingsWindow.py:661
 #: src/SettingsWindow.py:756 src/SettingsWindow.py:836
@@ -1185,29 +1218,30 @@ msgstr "Mostrar processos como árvore"
 msgid "Divide CPU usage by core count"
 msgstr "Dividir a utilização da CPU pelo número de núcleos"
 
-#: src/SettingsWindow.py:1558 src/Users.py:185 src/UsersDetails.py:60
+#: src/SettingsWindow.py:1558 src/Users.py:272 src/Users.py:331
+#: src/UsersDetails.py:60
 msgid "Full Name"
 msgstr "Nome completo"
 
-#: src/SettingsWindow.py:1563 src/Users.py:186 src/UsersDetails.py:70
+#: src/SettingsWindow.py:1563 src/Users.py:273 src/Users.py:332
+#: src/UsersDetails.py:70
 msgid "Logged In"
 msgstr "Sessão iniciada"
 
-#: src/SettingsWindow.py:1583 src/Users.py:190 src/UsersDetails.py:110
+#: src/SettingsWindow.py:1583 src/Users.py:277 src/Users.py:336
+#: src/UsersDetails.py:110
 msgid "Home Directory"
 msgstr "Pasta pessoal"
 
-#: src/SettingsWindow.py:1588 src/Users.py:191 src/UsersDetails.py:120
+#: src/SettingsWindow.py:1588 src/Users.py:278 src/Users.py:337
+#: src/UsersDetails.py:120
 msgid "Group"
 msgstr "Grupo"
 
-#: src/SettingsWindow.py:1593 src/Users.py:192 src/UsersDetails.py:130
+#: src/SettingsWindow.py:1593 src/Users.py:279 src/Users.py:338
+#: src/UsersDetails.py:130
 msgid "Terminal"
 msgstr "Terminal"
-
-#: src/SettingsWindow.py:1744
-msgid "Sub State"
-msgstr "Sub-estado"
 
 #: src/System.py:58 src/System.py:165
 msgid "Operating System (OS)"

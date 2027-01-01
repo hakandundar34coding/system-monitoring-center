@@ -250,15 +250,15 @@ class Users:
             self.users_rc_home_directory_var.set(1)
         else:
             self.users_rc_home_directory_var.set(0)
-        if "terminal" in Config.users_columns_shown:
+        if "group_name" in Config.users_columns_shown:
             self.users_rc_group_var.set(1)
         else:
             self.users_rc_group_var.set(0)
-        if "log_in_time" in Config.users_columns_shown:
+        if "terminal" in Config.users_columns_shown:
             self.users_rc_terminal_var.set(1)
         else:
             self.users_rc_terminal_var.set(0)
-        if "cpu_usage" in Config.users_columns_shown:
+        if "log_in_time" in Config.users_columns_shown:
             self.users_rc_start_time_var.set(1)
         else:
             self.users_rc_start_time_var.set(0)

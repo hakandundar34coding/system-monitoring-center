@@ -548,7 +548,7 @@ class SettingsWindow:
         Generate messagedialog GUI.
         """
 
-        answer = messagebox.askyesno("Reset all settings of the application", "Do you want to reset all settings to defaults?", parent=self.settings_window)
+        answer = messagebox.askyesno(_tr("Reset all settings of the application"), _tr("Do you want to reset all settings to defaults?"), parent=self.settings_window)
 
         if answer == True:
             self.reset_all_settings_func()
