@@ -267,18 +267,23 @@ class Users:
         else:
             self.users_rc_cpu_var.set(0)
 
+        if Config.theme == "light":
+            menu_background_color = "#919191"
+        if Config.theme == "dark":
+            menu_background_color = "#505050"
+
         self.treeview_header_right_click_menu = tk.Menu(self.treeview, tearoff=False, bd=3, activebackground="gray")
-        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("User"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_user_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Full Name"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_full_name_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Logged In"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_logged_in_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("UID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_uid_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("GID"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_gid_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Processes"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_processes_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Home Directory"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_home_directory_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Group"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_group_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Terminal"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_terminal_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Start Time"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_start_time_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
-        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("CPU"), activebackground="gray", background="#505050", onvalue=1, offvalue=0, variable=self.users_rc_cpu_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        #self.treeview_header_right_click_menu.add_checkbutton(label=_tr("User"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_user_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Full Name"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_full_name_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Logged In"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_logged_in_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("UID"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_uid_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("GID"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_gid_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Processes"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_processes_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Home Directory"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_home_directory_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Group"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_group_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Terminal"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_terminal_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("Start Time"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_start_time_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
+        self.treeview_header_right_click_menu.add_checkbutton(label=_tr("CPU"), activebackground="gray", background=menu_background_color, onvalue=1, offvalue=0, variable=self.users_rc_cpu_var, command=self.on_users_rc_add_remove_checkbuttons_toggled)
 
         self.treeview_header_right_click_menu.post(event.x_root, event.y_root)
 
