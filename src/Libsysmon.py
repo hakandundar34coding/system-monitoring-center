@@ -4219,7 +4219,7 @@ def get_application_name_image_dict():
     # Get ".desktop" file names
     application_file_list = [file for file in os.listdir("/usr/share/applications/") if file.endswith(".desktop")]
 
-    # Get application name and image information
+    # Get application name and image information for native applications
     for application in application_file_list:
 
         # "encoding="utf-8"" is used for preventing "UnicodeDecodeError" errors during reading the file content if "C" locale is used.
@@ -4244,16 +4244,30 @@ def get_application_name_image_dict():
         # Get application image name data
         application_image = application_file_content.split("Icon=", 1)[1].split("\n", 1)[0]
 
-        """# Get "desktop_application/application" information
-        if "NoDisplay=" in application_file_content:
-            desktop_application_value = application_file_content.split("NoDisplay=", 1)[1].split("\n", 1)[0]
-            if desktop_application_value == "true":
-                application_type = "application"
-            if desktop_application_value == "false":
-                application_type = "desktop_application"
-        else:
-            application_type = "desktop_application"
-        """
+        application_image_dict[application_exec] = application_image
+
+
+    # Get application name and image information for Flatpak applications
+    flatpak_application_file_list = os.listdir("/var/lib/flatpak/app/")
+    for application in flatpak_application_file_list:
+
+        try:
+            with open("/var/lib/flatpak/app/" + application + "/current/active/export/share/applications/" + application + ".desktop", encoding="utf-8") as reader:
+                application_file_content = reader.read()
+        except (PermissionError, FileNotFoundError) as e:
+            continue
+
+        # Do not include application name or icon name if any of them is not found in the .desktop file.
+        if "Exec=" not in application_file_content or "Icon=" not in application_file_content:
+            continue
+
+        # Get application exec data
+        application_exec = application_file_content.split("--command=", 1)[1].split("\n", 1)[0].split("/")[-1].split(" ")[0]
+        if application_exec == "sh":
+            application_exec = application_file_content.split("--command=", 1)[1].split("\n", 1)[0]
+
+        # Get application image name data
+        application_image = application_file_content.split("Icon=", 1)[1].split("\n", 1)[0]
 
         application_image_dict[application_exec] = application_image
 
