@@ -56,5 +56,5 @@ modules:
     sources:
       - type: git
         url: https://github.com/hakandundar34coding/system-monitoring-center.git
-        commit: 45e32052db93789d39129c3ca2dd02431e0d2e02
+        commit: 45c50e23385f7d85f31a45629f8725cadc57bbb1
 

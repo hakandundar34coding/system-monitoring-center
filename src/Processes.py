@@ -970,6 +970,8 @@ class Processes:
         #self.number_of_clock_ticks = Libsysmon.number_of_clock_ticks
         self.system_boot_time = Libsysmon.get_system_boot_time()
 
+        self.application_name_image_dict = Libsysmon.get_application_name_image_dict()
+
         self.initial_already_run = 1
 
 
@@ -1062,7 +1064,10 @@ class Processes:
 
         Common.add_columns_and_reset_rows_and_columns(self)
 
-        process_image = tk.PhotoImage(file=MainWindow.image_path + "smc-process-row.png").subsample(3, 3)
+        #process_image = tk.PhotoImage(file=MainWindow.image_path + "smc-process-row.png").subsample(3, 3)
+        process_image_default = tk.PhotoImage(file=MainWindow.image_path + "smc-process-row.png").subsample(3, 3)
+        process_image_non_kernel = tk.PhotoImage(file=MainWindow.image_path + "smc-process-blue-row.png").subsample(3, 3)
+        process_image_application = tk.PhotoImage(file=MainWindow.image_path + "smc-process-app-row.png").subsample(3, 3)
 
         # Get CPU, Memory (RSS) and Memory recursive data of all processes.
         if "cpu_recursive" in self.treeview_columns_shown:
@@ -1089,8 +1094,19 @@ class Processes:
         for process_pid in self.row_id_list:
             #process_pid = int(process_pid)
             row_data_dict = self.rows_data_dict[process_pid]
+            # Get process image
+            process_ppid = row_data_dict["ppid"]
+            process_name = row_data_dict["name"]
+            if process_ppid == 2 or process_pid == 2:
+                process_image = process_image_default
+            else:
+                process_image = process_image_non_kernel
+                if process_name in self.application_name_image_dict:
+                    process_image = process_image_application
+            # Do not add process again to prevent not showing image problem.
             if process_pid not in self.image_dict:
                 self.image_dict[process_pid] = process_image
+            # Get process data
             selected_data_row_raw = []
             selected_data_row = []
             for column_shown in self.treeview_columns_shown:
