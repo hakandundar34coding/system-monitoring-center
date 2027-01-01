@@ -1,6 +1,14 @@
+system-monitoring-center (3.7.0) unstable; urgency=medium
+
+  * New: right click menu for adding,removing information columns
+  * Updated translations
+  * Fix: Incorrect unit file state (Services tab)
+
+ -- Hakan Dündar <hakandundar34@gmail.com>  Fri, 01 Jan 2027 10:00:00 +0300
+
 system-monitoring-center (3.6.0) unstable; urgency=medium
 
-  * GUI improvements for physical memory and swap memory sindows
+  * GUI improvements for physical memory and swap memory windows
   * Memory size is changed to physical memory size (System tab)
   * Fix: Physical memory size on systems with AMD iGPU
   * Fix: User logged in information (User Details)

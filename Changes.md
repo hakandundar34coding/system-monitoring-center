@@ -1,7 +1,12 @@
 # System Monitoring Center
 
+### v3.7.0 (01.01.2027)
+  * New: right click menu for adding,removing information columns
+  * Updated translations
+  * Fix: Incorrect unit file state (Services tab)
+
 ### v3.6.0 (24.12.2026)
-  * GUI improvements for physical memory and swap memory sindows
+  * GUI improvements for physical memory and swap memory windows
   * Memory size is changed to physical memory size (System tab)
   * Fix: Physical memory size on systems with AMD iGPU
   * Fix: User logged in information (User Details)
