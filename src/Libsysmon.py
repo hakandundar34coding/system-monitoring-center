@@ -4248,7 +4248,11 @@ def get_application_name_image_dict():
 
 
     # Get application name and image information for Flatpak applications
-    flatpak_application_file_list = os.listdir("/var/lib/flatpak/app/")
+    try:
+        flatpak_application_file_list = os.listdir("/var/lib/flatpak/app/")
+    except FileNotFoundError:
+        flatpak_application_file_list = []
+
     for application in flatpak_application_file_list:
 
         try:
